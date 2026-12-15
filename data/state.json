@@ -1,0 +1,6460 @@
+{
+  "meta": {
+    "fetched_at": "2026-12-15T20:26:12.596325+01:00",
+    "errors": []
+  },
+  "config": {
+    "plan_left_path": "daten/ausgabe_links_AULA.html",
+    "plan_right_path": "daten/ausgabe_rechts_AULA.html",
+    "info_path": "daten/infos_AULA.html",
+    "lesson_duration_min": 45,
+    "bells": [
+      "7:50",
+      "8:35",
+      "9:35",
+      "10:20",
+      "11:20",
+      "12:05",
+      "13:35",
+      "14:20",
+      "15:05",
+      "15:50"
+    ],
+    "proxy_cache_seconds": 30,
+    "client_refresh_ms": 180000,
+    "stale_after_seconds": 900,
+    "ticker_speed_px_per_sec": 80,
+    "klassen_layout": {
+      "5": "ABCD",
+      "6": "ABCD",
+      "7": "ABCD",
+      "8": "ABCD",
+      "9": "ABCD",
+      "10": "ABCD",
+      "11": "",
+      "12": "",
+      "13": ""
+    },
+    "keywords_cancel": [
+      "entfällt"
+    ],
+    "keywords_exam": [
+      "schulaufgabe"
+    ],
+    "keywords_room": [
+      "raumänderung"
+    ],
+    "keywords_move": [
+      "verlegt"
+    ],
+    "keywords_ok": [
+      "findet statt"
+    ],
+    "info_heading_container_selector": "div[style*=\"para-border-div\"]",
+    "ignored_info_colors": [
+      "windowtext",
+      "black"
+    ],
+    "default_port": 8080,
+    "state_file": "data/state.json"
+  },
+  "plans": {
+    "today": {
+      "title": "Dienstag, 15.12.2026Vertretungsplan für Dienstag, 15.12.2026Vertretungsplan für Dienstag, 15.12.2026Vertretungsplan für Dienstag, 15.12.2026Vertretungsplan für Dienstag, 15.12.2026",
+      "created": "15.12. 15:17",
+      "absent": [],
+      "entries": [
+        {
+          "class": "5A",
+          "period": "1",
+          "teacher": "LTZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "zusammen mit 5CD(K)",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "2",
+          "teacher": "HAL",
+          "substitute": "Seidl Markus",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "5",
+          "teacher": "MAT",
+          "substitute": "Thiermann Sebastian",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "6",
+          "teacher": "MAT",
+          "substitute": "Tacu Adele",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5B",
+          "period": "1",
+          "teacher": "LTZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "zusammen mit 5CD(K)",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "1",
+          "teacher": "LTZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "zusammen mit 5CD(K)",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "1",
+          "teacher": "HNZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "4",
+          "teacher": "SHR",
+          "substitute": "Bauer Stefan",
+          "room": "003",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "5",
+          "teacher": "WRF",
+          "substitute": "Heindl Peter",
+          "room": "003",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5D",
+          "period": "1",
+          "teacher": "HNZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5D",
+          "period": "5",
+          "teacher": "DOM",
+          "substitute": "Truckenmüller Johannes",
+          "room": "005",
+          "info": "Arbeitsauftrag NuT",
+          "kind": "ok"
+        },
+        {
+          "class": "6A",
+          "period": "5",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "113",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "KAL",
+          "substitute": "Kachel Wieland",
+          "room": "152",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "135",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "4",
+          "teacher": "TAC",
+          "substitute": "Tacu Adele",
+          "room": "124",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "5",
+          "teacher": "TAC",
+          "substitute": "Tacu Adele",
+          "room": "124",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "135",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "7A",
+          "period": "7",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "7B",
+          "period": "3",
+          "teacher": "BLT",
+          "substitute": "Kachel Wieland",
+          "room": "122",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7B",
+          "period": "7",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "7C",
+          "period": "1",
+          "teacher": "PVL",
+          "substitute": "Böheim Bianca",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "2",
+          "teacher": "PVL",
+          "substitute": "Glanzberg Betina",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "5",
+          "teacher": "GER",
+          "substitute": "Wenzel Christina",
+          "room": "123",
+          "info": "statt Do(17.12.) 6.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "6",
+          "teacher": "GER",
+          "substitute": "Bovenz Rita",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "7",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8A",
+          "period": "4",
+          "teacher": "BUE",
+          "substitute": "Barfuß Tobias",
+          "room": "112",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "6",
+          "teacher": "DIC",
+          "substitute": "Heßelmann Andreas",
+          "room": "019",
+          "info": "Physik (DIC verlegt auf Mi(9.12.) 4.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "8B",
+          "period": "1",
+          "teacher": "DOM",
+          "substitute": "Seidl Markus",
+          "room": "144",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "8C",
+          "period": "1",
+          "teacher": "BUE",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "9A",
+          "period": "1",
+          "teacher": "DIC",
+          "substitute": "Dick Andreas",
+          "room": "013",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "9A",
+          "period": "2",
+          "teacher": "HNZ",
+          "substitute": "Bachmaier Peter",
+          "room": "160",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "9A",
+          "period": "6",
+          "teacher": "DOM",
+          "substitute": "",
+          "room": "142",
+          "info": "entfällt, Arbeitsauftrag online",
+          "kind": "cancel"
+        },
+        {
+          "class": "9B",
+          "period": "1",
+          "teacher": "GER",
+          "substitute": "Weskott-Khorram Esther",
+          "room": "156",
+          "info": "Schulaufgabe Mathe",
+          "kind": "exam"
+        },
+        {
+          "class": "9B",
+          "period": "2",
+          "teacher": "BUE",
+          "substitute": "Muhr Daniela",
+          "room": "156",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "10A",
+          "period": "1",
+          "teacher": "SIM",
+          "substitute": "Simon Caroline",
+          "room": "039",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "10A",
+          "period": "6",
+          "teacher": "BUE",
+          "substitute": "",
+          "room": "145",
+          "info": "verlängerte Mittagspause",
+          "kind": "other"
+        },
+        {
+          "class": "10B",
+          "period": "1",
+          "teacher": "AMB",
+          "substitute": "Amberg Nina",
+          "room": "",
+          "info": "Projekt 039",
+          "kind": "ok"
+        },
+        {
+          "class": "10B",
+          "period": "2",
+          "teacher": "SIM",
+          "substitute": "Simon Caroline",
+          "room": "039",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "10B",
+          "period": "3",
+          "teacher": "BUE",
+          "substitute": "Simon Caroline",
+          "room": "152",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "10B",
+          "period": "6",
+          "teacher": "WRF",
+          "substitute": "",
+          "room": "",
+          "info": "verlängerte Mittagspause",
+          "kind": "other"
+        },
+        {
+          "class": "10C",
+          "period": "1",
+          "teacher": "SHR",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 2.St.",
+          "kind": "move"
+        },
+        {
+          "class": "10C",
+          "period": "2",
+          "teacher": "GOR",
+          "substitute": "Schauer Michael",
+          "room": "158",
+          "info": "statt 1.St. (GOR verlegt auf 4.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10C",
+          "period": "4",
+          "teacher": "KRM",
+          "substitute": "Goreczka-Hehl Carolina",
+          "room": "158",
+          "info": "statt 2.St. (KRM verlegt auf 5.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10C",
+          "period": "5",
+          "teacher": "SAZ",
+          "substitute": "Krämer Claudia",
+          "room": "013",
+          "info": "statt 4.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "10C",
+          "period": "6",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "158",
+          "info": "verlängerte Mittagspause",
+          "kind": "other"
+        },
+        {
+          "class": "10D",
+          "period": "1",
+          "teacher": "RAC",
+          "substitute": "Schweiger Kerstin",
+          "room": "150",
+          "info": "statt 6.St. (RAC verlegt auf 6.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "2",
+          "teacher": "RAC",
+          "substitute": "Amberg Nina",
+          "room": "150",
+          "info": "statt 7.St. (RAC verlegt auf 5.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "4",
+          "teacher": "BLT",
+          "substitute": "Schweiger Kerstin",
+          "room": "150",
+          "info": "statt 5.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "10D",
+          "period": "5",
+          "teacher": "SWK",
+          "substitute": "Rachle Daniel",
+          "room": "150",
+          "info": "statt 2.St. (SWK verlegt auf 4.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "6",
+          "teacher": "SWK",
+          "substitute": "Rachle Daniel",
+          "room": "150",
+          "info": "statt 1.St. (SWK verlegt auf 1.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "7",
+          "teacher": "AMB",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 2.St.",
+          "kind": "move"
+        },
+        {
+          "class": "11A",
+          "period": "2",
+          "teacher": "DOM",
+          "substitute": "",
+          "room": "144",
+          "info": "entfällt, Arbeitsauftrag online",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "4",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "5",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "5",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "6",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "6",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "1",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "2",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "5",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "5",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "6",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "6",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "1",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "3",
+          "teacher": "THI",
+          "substitute": "Schauer Michael",
+          "room": "025",
+          "info": "Schulaufgabe",
+          "kind": "exam"
+        },
+        {
+          "class": "11C",
+          "period": "4",
+          "teacher": "GER",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "5",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "6",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "1",
+          "teacher": "KRM",
+          "substitute": "Krämer Claudia",
+          "room": "022",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "12",
+          "period": "2",
+          "teacher": "KRM",
+          "substitute": "Krämer Claudia",
+          "room": "022",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "12",
+          "period": "3",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "205",
+          "info": "Aufteilung Kurs",
+          "kind": "other"
+        },
+        {
+          "class": "12",
+          "period": "4",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "205",
+          "info": "Aufteilung Kurs",
+          "kind": "other"
+        },
+        {
+          "class": "12",
+          "period": "7",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "8",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "3",
+          "teacher": "GRN",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "3",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "4",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "5",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "6",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "5A",
+          "period": "1",
+          "teacher": "LTZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "zusammen mit 5CD(K)",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "2",
+          "teacher": "HAL",
+          "substitute": "Seidl Markus",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "5",
+          "teacher": "MAT",
+          "substitute": "Thiermann Sebastian",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "6",
+          "teacher": "MAT",
+          "substitute": "Tacu Adele",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5B",
+          "period": "1",
+          "teacher": "LTZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "zusammen mit 5CD(K)",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "1",
+          "teacher": "LTZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "zusammen mit 5CD(K)",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "1",
+          "teacher": "HNZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "4",
+          "teacher": "SHR",
+          "substitute": "Bauer Stefan",
+          "room": "003",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "5",
+          "teacher": "WRF",
+          "substitute": "Heindl Peter",
+          "room": "003",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5D",
+          "period": "1",
+          "teacher": "HNZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5D",
+          "period": "5",
+          "teacher": "DOM",
+          "substitute": "Truckenmüller Johannes",
+          "room": "005",
+          "info": "Arbeitsauftrag NuT",
+          "kind": "ok"
+        },
+        {
+          "class": "6A",
+          "period": "5",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "113",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "KAL",
+          "substitute": "Kachel Wieland",
+          "room": "152",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "135",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "4",
+          "teacher": "TAC",
+          "substitute": "Tacu Adele",
+          "room": "124",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "5",
+          "teacher": "TAC",
+          "substitute": "Tacu Adele",
+          "room": "124",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "135",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "7A",
+          "period": "7",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "7B",
+          "period": "3",
+          "teacher": "BLT",
+          "substitute": "Kachel Wieland",
+          "room": "122",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7B",
+          "period": "7",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "7C",
+          "period": "1",
+          "teacher": "PVL",
+          "substitute": "Böheim Bianca",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "2",
+          "teacher": "PVL",
+          "substitute": "Glanzberg Betina",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "5",
+          "teacher": "GER",
+          "substitute": "Wenzel Christina",
+          "room": "123",
+          "info": "statt Do(17.12.) 6.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "6",
+          "teacher": "GER",
+          "substitute": "Bovenz Rita",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "7",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8A",
+          "period": "4",
+          "teacher": "BUE",
+          "substitute": "Barfuß Tobias",
+          "room": "112",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "6",
+          "teacher": "DIC",
+          "substitute": "Heßelmann Andreas",
+          "room": "019",
+          "info": "Physik (DIC verlegt auf Mi(9.12.) 4.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "8B",
+          "period": "1",
+          "teacher": "DOM",
+          "substitute": "Seidl Markus",
+          "room": "144",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "8C",
+          "period": "1",
+          "teacher": "BUE",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "9A",
+          "period": "1",
+          "teacher": "DIC",
+          "substitute": "Dick Andreas",
+          "room": "013",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "9A",
+          "period": "2",
+          "teacher": "HNZ",
+          "substitute": "Bachmaier Peter",
+          "room": "160",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "9A",
+          "period": "6",
+          "teacher": "DOM",
+          "substitute": "",
+          "room": "142",
+          "info": "entfällt, Arbeitsauftrag online",
+          "kind": "cancel"
+        },
+        {
+          "class": "9B",
+          "period": "1",
+          "teacher": "GER",
+          "substitute": "Weskott-Khorram Esther",
+          "room": "156",
+          "info": "Schulaufgabe Mathe",
+          "kind": "exam"
+        },
+        {
+          "class": "9B",
+          "period": "2",
+          "teacher": "BUE",
+          "substitute": "Muhr Daniela",
+          "room": "156",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "10A",
+          "period": "1",
+          "teacher": "SIM",
+          "substitute": "Simon Caroline",
+          "room": "039",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "10A",
+          "period": "6",
+          "teacher": "BUE",
+          "substitute": "",
+          "room": "145",
+          "info": "verlängerte Mittagspause",
+          "kind": "other"
+        },
+        {
+          "class": "10B",
+          "period": "1",
+          "teacher": "AMB",
+          "substitute": "Amberg Nina",
+          "room": "",
+          "info": "Projekt 039",
+          "kind": "ok"
+        },
+        {
+          "class": "10B",
+          "period": "2",
+          "teacher": "SIM",
+          "substitute": "Simon Caroline",
+          "room": "039",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "10B",
+          "period": "3",
+          "teacher": "BUE",
+          "substitute": "Simon Caroline",
+          "room": "152",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "10B",
+          "period": "6",
+          "teacher": "WRF",
+          "substitute": "",
+          "room": "",
+          "info": "verlängerte Mittagspause",
+          "kind": "other"
+        },
+        {
+          "class": "10C",
+          "period": "1",
+          "teacher": "SHR",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 2.St.",
+          "kind": "move"
+        },
+        {
+          "class": "10C",
+          "period": "2",
+          "teacher": "GOR",
+          "substitute": "Schauer Michael",
+          "room": "158",
+          "info": "statt 1.St. (GOR verlegt auf 4.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10C",
+          "period": "4",
+          "teacher": "KRM",
+          "substitute": "Goreczka-Hehl Carolina",
+          "room": "158",
+          "info": "statt 2.St. (KRM verlegt auf 5.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10C",
+          "period": "5",
+          "teacher": "SAZ",
+          "substitute": "Krämer Claudia",
+          "room": "013",
+          "info": "statt 4.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "10C",
+          "period": "6",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "158",
+          "info": "verlängerte Mittagspause",
+          "kind": "other"
+        },
+        {
+          "class": "10D",
+          "period": "1",
+          "teacher": "RAC",
+          "substitute": "Schweiger Kerstin",
+          "room": "150",
+          "info": "statt 6.St. (RAC verlegt auf 6.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "2",
+          "teacher": "RAC",
+          "substitute": "Amberg Nina",
+          "room": "150",
+          "info": "statt 7.St. (RAC verlegt auf 5.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "4",
+          "teacher": "BLT",
+          "substitute": "Schweiger Kerstin",
+          "room": "150",
+          "info": "statt 5.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "10D",
+          "period": "5",
+          "teacher": "SWK",
+          "substitute": "Rachle Daniel",
+          "room": "150",
+          "info": "statt 2.St. (SWK verlegt auf 4.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "6",
+          "teacher": "SWK",
+          "substitute": "Rachle Daniel",
+          "room": "150",
+          "info": "statt 1.St. (SWK verlegt auf 1.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "7",
+          "teacher": "AMB",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 2.St.",
+          "kind": "move"
+        },
+        {
+          "class": "11A",
+          "period": "2",
+          "teacher": "DOM",
+          "substitute": "",
+          "room": "144",
+          "info": "entfällt, Arbeitsauftrag online",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "4",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "5",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "5",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "6",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "6",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "1",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "2",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "5",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "5",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "6",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "6",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "1",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "3",
+          "teacher": "THI",
+          "substitute": "Schauer Michael",
+          "room": "025",
+          "info": "Schulaufgabe",
+          "kind": "exam"
+        },
+        {
+          "class": "11C",
+          "period": "4",
+          "teacher": "GER",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "5",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "6",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "1",
+          "teacher": "KRM",
+          "substitute": "Krämer Claudia",
+          "room": "022",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "12",
+          "period": "2",
+          "teacher": "KRM",
+          "substitute": "Krämer Claudia",
+          "room": "022",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "12",
+          "period": "3",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "205",
+          "info": "Aufteilung Kurs",
+          "kind": "other"
+        },
+        {
+          "class": "12",
+          "period": "4",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "205",
+          "info": "Aufteilung Kurs",
+          "kind": "other"
+        },
+        {
+          "class": "12",
+          "period": "7",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "8",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "3",
+          "teacher": "GRN",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "3",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "4",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "5",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "6",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "5A",
+          "period": "1",
+          "teacher": "LTZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "zusammen mit 5CD(K)",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "2",
+          "teacher": "HAL",
+          "substitute": "Seidl Markus",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "5",
+          "teacher": "MAT",
+          "substitute": "Thiermann Sebastian",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "6",
+          "teacher": "MAT",
+          "substitute": "Tacu Adele",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5B",
+          "period": "1",
+          "teacher": "LTZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "zusammen mit 5CD(K)",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "1",
+          "teacher": "LTZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "zusammen mit 5CD(K)",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "1",
+          "teacher": "HNZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "4",
+          "teacher": "SHR",
+          "substitute": "Bauer Stefan",
+          "room": "003",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "5",
+          "teacher": "WRF",
+          "substitute": "Heindl Peter",
+          "room": "003",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5D",
+          "period": "1",
+          "teacher": "HNZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5D",
+          "period": "5",
+          "teacher": "DOM",
+          "substitute": "Truckenmüller Johannes",
+          "room": "005",
+          "info": "Arbeitsauftrag NuT",
+          "kind": "ok"
+        },
+        {
+          "class": "6A",
+          "period": "5",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "113",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "KAL",
+          "substitute": "Kachel Wieland",
+          "room": "152",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "135",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "4",
+          "teacher": "TAC",
+          "substitute": "Tacu Adele",
+          "room": "124",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "5",
+          "teacher": "TAC",
+          "substitute": "Tacu Adele",
+          "room": "124",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "135",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "7A",
+          "period": "7",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "7B",
+          "period": "3",
+          "teacher": "BLT",
+          "substitute": "Kachel Wieland",
+          "room": "122",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7B",
+          "period": "7",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "7C",
+          "period": "1",
+          "teacher": "PVL",
+          "substitute": "Böheim Bianca",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "2",
+          "teacher": "PVL",
+          "substitute": "Glanzberg Betina",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "5",
+          "teacher": "GER",
+          "substitute": "Wenzel Christina",
+          "room": "123",
+          "info": "statt Do(17.12.) 6.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "6",
+          "teacher": "GER",
+          "substitute": "Bovenz Rita",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "7",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8A",
+          "period": "4",
+          "teacher": "BUE",
+          "substitute": "Barfuß Tobias",
+          "room": "112",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "6",
+          "teacher": "DIC",
+          "substitute": "Heßelmann Andreas",
+          "room": "019",
+          "info": "Physik (DIC verlegt auf Mi(9.12.) 4.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "8B",
+          "period": "1",
+          "teacher": "DOM",
+          "substitute": "Seidl Markus",
+          "room": "144",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "8C",
+          "period": "1",
+          "teacher": "BUE",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "9A",
+          "period": "1",
+          "teacher": "DIC",
+          "substitute": "Dick Andreas",
+          "room": "013",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "9A",
+          "period": "2",
+          "teacher": "HNZ",
+          "substitute": "Bachmaier Peter",
+          "room": "160",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "9A",
+          "period": "6",
+          "teacher": "DOM",
+          "substitute": "",
+          "room": "142",
+          "info": "entfällt, Arbeitsauftrag online",
+          "kind": "cancel"
+        },
+        {
+          "class": "9B",
+          "period": "1",
+          "teacher": "GER",
+          "substitute": "Weskott-Khorram Esther",
+          "room": "156",
+          "info": "Schulaufgabe Mathe",
+          "kind": "exam"
+        },
+        {
+          "class": "9B",
+          "period": "2",
+          "teacher": "BUE",
+          "substitute": "Muhr Daniela",
+          "room": "156",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "10A",
+          "period": "1",
+          "teacher": "SIM",
+          "substitute": "Simon Caroline",
+          "room": "039",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "10A",
+          "period": "6",
+          "teacher": "BUE",
+          "substitute": "",
+          "room": "145",
+          "info": "verlängerte Mittagspause",
+          "kind": "other"
+        },
+        {
+          "class": "10B",
+          "period": "1",
+          "teacher": "AMB",
+          "substitute": "Amberg Nina",
+          "room": "",
+          "info": "Projekt 039",
+          "kind": "ok"
+        },
+        {
+          "class": "10B",
+          "period": "2",
+          "teacher": "SIM",
+          "substitute": "Simon Caroline",
+          "room": "039",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "10B",
+          "period": "3",
+          "teacher": "BUE",
+          "substitute": "Simon Caroline",
+          "room": "152",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "10B",
+          "period": "6",
+          "teacher": "WRF",
+          "substitute": "",
+          "room": "",
+          "info": "verlängerte Mittagspause",
+          "kind": "other"
+        },
+        {
+          "class": "10C",
+          "period": "1",
+          "teacher": "SHR",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 2.St.",
+          "kind": "move"
+        },
+        {
+          "class": "10C",
+          "period": "2",
+          "teacher": "GOR",
+          "substitute": "Schauer Michael",
+          "room": "158",
+          "info": "statt 1.St. (GOR verlegt auf 4.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10C",
+          "period": "4",
+          "teacher": "KRM",
+          "substitute": "Goreczka-Hehl Carolina",
+          "room": "158",
+          "info": "statt 2.St. (KRM verlegt auf 5.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10C",
+          "period": "5",
+          "teacher": "SAZ",
+          "substitute": "Krämer Claudia",
+          "room": "013",
+          "info": "statt 4.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "10C",
+          "period": "6",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "158",
+          "info": "verlängerte Mittagspause",
+          "kind": "other"
+        },
+        {
+          "class": "10D",
+          "period": "1",
+          "teacher": "RAC",
+          "substitute": "Schweiger Kerstin",
+          "room": "150",
+          "info": "statt 6.St. (RAC verlegt auf 6.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "2",
+          "teacher": "RAC",
+          "substitute": "Amberg Nina",
+          "room": "150",
+          "info": "statt 7.St. (RAC verlegt auf 5.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "4",
+          "teacher": "BLT",
+          "substitute": "Schweiger Kerstin",
+          "room": "150",
+          "info": "statt 5.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "10D",
+          "period": "5",
+          "teacher": "SWK",
+          "substitute": "Rachle Daniel",
+          "room": "150",
+          "info": "statt 2.St. (SWK verlegt auf 4.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "6",
+          "teacher": "SWK",
+          "substitute": "Rachle Daniel",
+          "room": "150",
+          "info": "statt 1.St. (SWK verlegt auf 1.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "7",
+          "teacher": "AMB",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 2.St.",
+          "kind": "move"
+        },
+        {
+          "class": "11A",
+          "period": "2",
+          "teacher": "DOM",
+          "substitute": "",
+          "room": "144",
+          "info": "entfällt, Arbeitsauftrag online",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "4",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "5",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "5",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "6",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "6",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "1",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "2",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "5",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "5",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "6",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "6",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "1",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "3",
+          "teacher": "THI",
+          "substitute": "Schauer Michael",
+          "room": "025",
+          "info": "Schulaufgabe",
+          "kind": "exam"
+        },
+        {
+          "class": "11C",
+          "period": "4",
+          "teacher": "GER",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "5",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "6",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "1",
+          "teacher": "KRM",
+          "substitute": "Krämer Claudia",
+          "room": "022",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "12",
+          "period": "2",
+          "teacher": "KRM",
+          "substitute": "Krämer Claudia",
+          "room": "022",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "12",
+          "period": "3",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "205",
+          "info": "Aufteilung Kurs",
+          "kind": "other"
+        },
+        {
+          "class": "12",
+          "period": "4",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "205",
+          "info": "Aufteilung Kurs",
+          "kind": "other"
+        },
+        {
+          "class": "12",
+          "period": "7",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "8",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "3",
+          "teacher": "GRN",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "3",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "4",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "5",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "6",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "5A",
+          "period": "1",
+          "teacher": "LTZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "zusammen mit 5CD(K)",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "2",
+          "teacher": "HAL",
+          "substitute": "Seidl Markus",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "5",
+          "teacher": "MAT",
+          "substitute": "Thiermann Sebastian",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "6",
+          "teacher": "MAT",
+          "substitute": "Tacu Adele",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5B",
+          "period": "1",
+          "teacher": "LTZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "zusammen mit 5CD(K)",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "1",
+          "teacher": "LTZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "zusammen mit 5CD(K)",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "1",
+          "teacher": "HNZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "4",
+          "teacher": "SHR",
+          "substitute": "Bauer Stefan",
+          "room": "003",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "5",
+          "teacher": "WRF",
+          "substitute": "Heindl Peter",
+          "room": "003",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5D",
+          "period": "1",
+          "teacher": "HNZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5D",
+          "period": "5",
+          "teacher": "DOM",
+          "substitute": "Truckenmüller Johannes",
+          "room": "005",
+          "info": "Arbeitsauftrag NuT",
+          "kind": "ok"
+        },
+        {
+          "class": "6A",
+          "period": "5",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "113",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "KAL",
+          "substitute": "Kachel Wieland",
+          "room": "152",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "135",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "4",
+          "teacher": "TAC",
+          "substitute": "Tacu Adele",
+          "room": "124",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "5",
+          "teacher": "TAC",
+          "substitute": "Tacu Adele",
+          "room": "124",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "135",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "7A",
+          "period": "7",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "7B",
+          "period": "3",
+          "teacher": "BLT",
+          "substitute": "Kachel Wieland",
+          "room": "122",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7B",
+          "period": "7",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "7C",
+          "period": "1",
+          "teacher": "PVL",
+          "substitute": "Böheim Bianca",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "2",
+          "teacher": "PVL",
+          "substitute": "Glanzberg Betina",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "5",
+          "teacher": "GER",
+          "substitute": "Wenzel Christina",
+          "room": "123",
+          "info": "statt Do(17.12.) 6.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "6",
+          "teacher": "GER",
+          "substitute": "Bovenz Rita",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "7",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8A",
+          "period": "4",
+          "teacher": "BUE",
+          "substitute": "Barfuß Tobias",
+          "room": "112",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "6",
+          "teacher": "DIC",
+          "substitute": "Heßelmann Andreas",
+          "room": "019",
+          "info": "Physik (DIC verlegt auf Mi(9.12.) 4.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "8B",
+          "period": "1",
+          "teacher": "DOM",
+          "substitute": "Seidl Markus",
+          "room": "144",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "8C",
+          "period": "1",
+          "teacher": "BUE",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "9A",
+          "period": "1",
+          "teacher": "DIC",
+          "substitute": "Dick Andreas",
+          "room": "013",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "9A",
+          "period": "2",
+          "teacher": "HNZ",
+          "substitute": "Bachmaier Peter",
+          "room": "160",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "9A",
+          "period": "6",
+          "teacher": "DOM",
+          "substitute": "",
+          "room": "142",
+          "info": "entfällt, Arbeitsauftrag online",
+          "kind": "cancel"
+        },
+        {
+          "class": "9B",
+          "period": "1",
+          "teacher": "GER",
+          "substitute": "Weskott-Khorram Esther",
+          "room": "156",
+          "info": "Schulaufgabe Mathe",
+          "kind": "exam"
+        },
+        {
+          "class": "9B",
+          "period": "2",
+          "teacher": "BUE",
+          "substitute": "Muhr Daniela",
+          "room": "156",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "10A",
+          "period": "1",
+          "teacher": "SIM",
+          "substitute": "Simon Caroline",
+          "room": "039",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "10A",
+          "period": "6",
+          "teacher": "BUE",
+          "substitute": "",
+          "room": "145",
+          "info": "verlängerte Mittagspause",
+          "kind": "other"
+        },
+        {
+          "class": "10B",
+          "period": "1",
+          "teacher": "AMB",
+          "substitute": "Amberg Nina",
+          "room": "",
+          "info": "Projekt 039",
+          "kind": "ok"
+        },
+        {
+          "class": "10B",
+          "period": "2",
+          "teacher": "SIM",
+          "substitute": "Simon Caroline",
+          "room": "039",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "10B",
+          "period": "3",
+          "teacher": "BUE",
+          "substitute": "Simon Caroline",
+          "room": "152",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "10B",
+          "period": "6",
+          "teacher": "WRF",
+          "substitute": "",
+          "room": "",
+          "info": "verlängerte Mittagspause",
+          "kind": "other"
+        },
+        {
+          "class": "10C",
+          "period": "1",
+          "teacher": "SHR",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 2.St.",
+          "kind": "move"
+        },
+        {
+          "class": "10C",
+          "period": "2",
+          "teacher": "GOR",
+          "substitute": "Schauer Michael",
+          "room": "158",
+          "info": "statt 1.St. (GOR verlegt auf 4.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10C",
+          "period": "4",
+          "teacher": "KRM",
+          "substitute": "Goreczka-Hehl Carolina",
+          "room": "158",
+          "info": "statt 2.St. (KRM verlegt auf 5.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10C",
+          "period": "5",
+          "teacher": "SAZ",
+          "substitute": "Krämer Claudia",
+          "room": "013",
+          "info": "statt 4.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "10C",
+          "period": "6",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "158",
+          "info": "verlängerte Mittagspause",
+          "kind": "other"
+        },
+        {
+          "class": "10D",
+          "period": "1",
+          "teacher": "RAC",
+          "substitute": "Schweiger Kerstin",
+          "room": "150",
+          "info": "statt 6.St. (RAC verlegt auf 6.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "2",
+          "teacher": "RAC",
+          "substitute": "Amberg Nina",
+          "room": "150",
+          "info": "statt 7.St. (RAC verlegt auf 5.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "4",
+          "teacher": "BLT",
+          "substitute": "Schweiger Kerstin",
+          "room": "150",
+          "info": "statt 5.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "10D",
+          "period": "5",
+          "teacher": "SWK",
+          "substitute": "Rachle Daniel",
+          "room": "150",
+          "info": "statt 2.St. (SWK verlegt auf 4.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "6",
+          "teacher": "SWK",
+          "substitute": "Rachle Daniel",
+          "room": "150",
+          "info": "statt 1.St. (SWK verlegt auf 1.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "7",
+          "teacher": "AMB",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 2.St.",
+          "kind": "move"
+        },
+        {
+          "class": "11A",
+          "period": "2",
+          "teacher": "DOM",
+          "substitute": "",
+          "room": "144",
+          "info": "entfällt, Arbeitsauftrag online",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "4",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "5",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "5",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "6",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "6",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "1",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "2",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "5",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "5",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "6",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "6",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "1",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "3",
+          "teacher": "THI",
+          "substitute": "Schauer Michael",
+          "room": "025",
+          "info": "Schulaufgabe",
+          "kind": "exam"
+        },
+        {
+          "class": "11C",
+          "period": "4",
+          "teacher": "GER",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "5",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "6",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "1",
+          "teacher": "KRM",
+          "substitute": "Krämer Claudia",
+          "room": "022",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "12",
+          "period": "2",
+          "teacher": "KRM",
+          "substitute": "Krämer Claudia",
+          "room": "022",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "12",
+          "period": "3",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "205",
+          "info": "Aufteilung Kurs",
+          "kind": "other"
+        },
+        {
+          "class": "12",
+          "period": "4",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "205",
+          "info": "Aufteilung Kurs",
+          "kind": "other"
+        },
+        {
+          "class": "12",
+          "period": "7",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "8",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "3",
+          "teacher": "GRN",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "3",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "4",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "5",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "6",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "5A",
+          "period": "1",
+          "teacher": "LTZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "zusammen mit 5CD(K)",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "2",
+          "teacher": "HAL",
+          "substitute": "Seidl Markus",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "5",
+          "teacher": "MAT",
+          "substitute": "Thiermann Sebastian",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "6",
+          "teacher": "MAT",
+          "substitute": "Tacu Adele",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5B",
+          "period": "1",
+          "teacher": "LTZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "zusammen mit 5CD(K)",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "1",
+          "teacher": "LTZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "zusammen mit 5CD(K)",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "1",
+          "teacher": "HNZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "4",
+          "teacher": "SHR",
+          "substitute": "Bauer Stefan",
+          "room": "003",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "5",
+          "teacher": "WRF",
+          "substitute": "Heindl Peter",
+          "room": "003",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5D",
+          "period": "1",
+          "teacher": "HNZ",
+          "substitute": "Thiermann Sebastian",
+          "room": "Aula",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5D",
+          "period": "5",
+          "teacher": "DOM",
+          "substitute": "Truckenmüller Johannes",
+          "room": "005",
+          "info": "Arbeitsauftrag NuT",
+          "kind": "ok"
+        },
+        {
+          "class": "6A",
+          "period": "5",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "113",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "KAL",
+          "substitute": "Kachel Wieland",
+          "room": "152",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "135",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "4",
+          "teacher": "TAC",
+          "substitute": "Tacu Adele",
+          "room": "124",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "5",
+          "teacher": "TAC",
+          "substitute": "Tacu Adele",
+          "room": "124",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "135",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "7A",
+          "period": "7",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "7B",
+          "period": "3",
+          "teacher": "BLT",
+          "substitute": "Kachel Wieland",
+          "room": "122",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7B",
+          "period": "7",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "7C",
+          "period": "1",
+          "teacher": "PVL",
+          "substitute": "Böheim Bianca",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "2",
+          "teacher": "PVL",
+          "substitute": "Glanzberg Betina",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "5",
+          "teacher": "GER",
+          "substitute": "Wenzel Christina",
+          "room": "123",
+          "info": "statt Do(17.12.) 6.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "6",
+          "teacher": "GER",
+          "substitute": "Bovenz Rita",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "7",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8A",
+          "period": "4",
+          "teacher": "BUE",
+          "substitute": "Barfuß Tobias",
+          "room": "112",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "6",
+          "teacher": "DIC",
+          "substitute": "Heßelmann Andreas",
+          "room": "019",
+          "info": "Physik (DIC verlegt auf Mi(9.12.) 4.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "8B",
+          "period": "1",
+          "teacher": "DOM",
+          "substitute": "Seidl Markus",
+          "room": "144",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "8C",
+          "period": "1",
+          "teacher": "BUE",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "9A",
+          "period": "1",
+          "teacher": "DIC",
+          "substitute": "Dick Andreas",
+          "room": "013",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "9A",
+          "period": "2",
+          "teacher": "HNZ",
+          "substitute": "Bachmaier Peter",
+          "room": "160",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "9A",
+          "period": "6",
+          "teacher": "DOM",
+          "substitute": "",
+          "room": "142",
+          "info": "entfällt, Arbeitsauftrag online",
+          "kind": "cancel"
+        },
+        {
+          "class": "9B",
+          "period": "1",
+          "teacher": "GER",
+          "substitute": "Weskott-Khorram Esther",
+          "room": "156",
+          "info": "Schulaufgabe Mathe",
+          "kind": "exam"
+        },
+        {
+          "class": "9B",
+          "period": "2",
+          "teacher": "BUE",
+          "substitute": "Muhr Daniela",
+          "room": "156",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "10A",
+          "period": "1",
+          "teacher": "SIM",
+          "substitute": "Simon Caroline",
+          "room": "039",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "10A",
+          "period": "6",
+          "teacher": "BUE",
+          "substitute": "",
+          "room": "145",
+          "info": "verlängerte Mittagspause",
+          "kind": "other"
+        },
+        {
+          "class": "10B",
+          "period": "1",
+          "teacher": "AMB",
+          "substitute": "Amberg Nina",
+          "room": "",
+          "info": "Projekt 039",
+          "kind": "ok"
+        },
+        {
+          "class": "10B",
+          "period": "2",
+          "teacher": "SIM",
+          "substitute": "Simon Caroline",
+          "room": "039",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "10B",
+          "period": "3",
+          "teacher": "BUE",
+          "substitute": "Simon Caroline",
+          "room": "152",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "10B",
+          "period": "6",
+          "teacher": "WRF",
+          "substitute": "",
+          "room": "",
+          "info": "verlängerte Mittagspause",
+          "kind": "other"
+        },
+        {
+          "class": "10C",
+          "period": "1",
+          "teacher": "SHR",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 2.St.",
+          "kind": "move"
+        },
+        {
+          "class": "10C",
+          "period": "2",
+          "teacher": "GOR",
+          "substitute": "Schauer Michael",
+          "room": "158",
+          "info": "statt 1.St. (GOR verlegt auf 4.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10C",
+          "period": "4",
+          "teacher": "KRM",
+          "substitute": "Goreczka-Hehl Carolina",
+          "room": "158",
+          "info": "statt 2.St. (KRM verlegt auf 5.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10C",
+          "period": "5",
+          "teacher": "SAZ",
+          "substitute": "Krämer Claudia",
+          "room": "013",
+          "info": "statt 4.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "10C",
+          "period": "6",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "158",
+          "info": "verlängerte Mittagspause",
+          "kind": "other"
+        },
+        {
+          "class": "10D",
+          "period": "1",
+          "teacher": "RAC",
+          "substitute": "Schweiger Kerstin",
+          "room": "150",
+          "info": "statt 6.St. (RAC verlegt auf 6.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "2",
+          "teacher": "RAC",
+          "substitute": "Amberg Nina",
+          "room": "150",
+          "info": "statt 7.St. (RAC verlegt auf 5.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "4",
+          "teacher": "BLT",
+          "substitute": "Schweiger Kerstin",
+          "room": "150",
+          "info": "statt 5.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "10D",
+          "period": "5",
+          "teacher": "SWK",
+          "substitute": "Rachle Daniel",
+          "room": "150",
+          "info": "statt 2.St. (SWK verlegt auf 4.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "6",
+          "teacher": "SWK",
+          "substitute": "Rachle Daniel",
+          "room": "150",
+          "info": "statt 1.St. (SWK verlegt auf 1.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "7",
+          "teacher": "AMB",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 2.St.",
+          "kind": "move"
+        },
+        {
+          "class": "11A",
+          "period": "2",
+          "teacher": "DOM",
+          "substitute": "",
+          "room": "144",
+          "info": "entfällt, Arbeitsauftrag online",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "4",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "5",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "5",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "6",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "6",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "1",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "2",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "5",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "5",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "6",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11B",
+          "period": "6",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "1",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "3",
+          "teacher": "THI",
+          "substitute": "Schauer Michael",
+          "room": "025",
+          "info": "Schulaufgabe",
+          "kind": "exam"
+        },
+        {
+          "class": "11C",
+          "period": "4",
+          "teacher": "GER",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "5",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "6",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "1",
+          "teacher": "KRM",
+          "substitute": "Krämer Claudia",
+          "room": "022",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "12",
+          "period": "2",
+          "teacher": "KRM",
+          "substitute": "Krämer Claudia",
+          "room": "022",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "12",
+          "period": "3",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "205",
+          "info": "Aufteilung Kurs",
+          "kind": "other"
+        },
+        {
+          "class": "12",
+          "period": "4",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "205",
+          "info": "Aufteilung Kurs",
+          "kind": "other"
+        },
+        {
+          "class": "12",
+          "period": "7",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "8",
+          "teacher": "SAZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "3",
+          "teacher": "GRN",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "3",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "4",
+          "teacher": "LTZ",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "5",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "6",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        }
+      ]
+    },
+    "tomorrow": {
+      "title": "Mittwoch, 16.12.2026Vertretungsplan für Mittwoch, 16.12.2026Vertretungsplan für Mittwoch, 16.12.2026Vertretungsplan für Mittwoch, 16.12.2026Vertretungsplan für Mittwoch, 16.12.2026",
+      "created": "15.12. 15:17",
+      "absent": [],
+      "entries": [
+        {
+          "class": "5A",
+          "period": "3",
+          "teacher": "WOL",
+          "substitute": "Ziegler Markus",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "3",
+          "teacher": "STR",
+          "substitute": "Ziegler Markus",
+          "room": "001",
+          "info": "zusammen mit 5A(Mu)",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "4",
+          "teacher": "WOL",
+          "substitute": "Dick Andreas",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "4",
+          "teacher": "STR",
+          "substitute": "Dick Andreas",
+          "room": "001",
+          "info": "zusammen mit 5A(Mu)",
+          "kind": "ok"
+        },
+        {
+          "class": "5B",
+          "period": "6",
+          "teacher": "STR",
+          "substitute": "Bertelsmann Monika",
+          "room": "002",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "1",
+          "teacher": "KEI",
+          "substitute": "Berger Marco",
+          "room": "T1",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "2",
+          "teacher": "KEI",
+          "substitute": "Berger Marco",
+          "room": "T1",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5D",
+          "period": "1",
+          "teacher": "WRF",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "6A",
+          "period": "1",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "2",
+          "teacher": "NOS",
+          "substitute": "Noss Tobias",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "2",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "3",
+          "teacher": "KOB",
+          "substitute": "Barfuß Tobias",
+          "room": "",
+          "info": "statt Do(17.12.) 7.St. (KOB verlegt auf 5.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "6A",
+          "period": "4",
+          "teacher": "FLU",
+          "substitute": "Flurl Germaine",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "5",
+          "teacher": "PÖL",
+          "substitute": "Koberling Nicole",
+          "room": "155",
+          "info": "statt 3.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "KAL",
+          "substitute": "Kachel Wieland",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "1",
+          "teacher": "BAY",
+          "substitute": "Bayer Birgit",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "2",
+          "teacher": "NOS",
+          "substitute": "Noss Tobias",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "2",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "3",
+          "teacher": "ROC",
+          "substitute": "Hepp Lena-Maria",
+          "room": "207",
+          "info": "anstelle Klasse 10D",
+          "kind": "ok"
+        },
+        {
+          "class": "6B",
+          "period": "4",
+          "teacher": "ROC",
+          "substitute": "Roch Daniel",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6C",
+          "period": "2",
+          "teacher": "PVL",
+          "substitute": "Schweiger Stephan",
+          "room": "112",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "6C",
+          "period": "5",
+          "teacher": "STR",
+          "substitute": "Kittel Barbara",
+          "room": "112",
+          "info": "statt Do(17.12.) 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "6D",
+          "period": "1",
+          "teacher": "HEP",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 5.St.",
+          "kind": "move"
+        },
+        {
+          "class": "6D",
+          "period": "2",
+          "teacher": "PVL",
+          "substitute": "Schweiger Stephan",
+          "room": "112",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "6D",
+          "period": "5",
+          "teacher": "WRF",
+          "substitute": "Hepp Lena-Maria",
+          "room": "113",
+          "info": "statt 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "7A",
+          "period": "1",
+          "teacher": "PÖL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "7A",
+          "period": "2",
+          "teacher": "PÖL",
+          "substitute": "Schratzenstaller Andreas",
+          "room": "121",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "1",
+          "teacher": "GER",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 3.St.",
+          "kind": "move"
+        },
+        {
+          "class": "7C",
+          "period": "3",
+          "teacher": "WRF",
+          "substitute": "Gehring Angela",
+          "room": "123",
+          "info": "statt 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "5",
+          "teacher": "PVL",
+          "substitute": "Nitsche Julia",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "5",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8A",
+          "period": "6",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8B",
+          "period": "5",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8B",
+          "period": "6",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "9A",
+          "period": "2",
+          "teacher": "WRF",
+          "substitute": "Leuchter Christina",
+          "room": "160",
+          "info": "zusammen mit 9A(Mu1)",
+          "kind": "ok"
+        },
+        {
+          "class": "9A",
+          "period": "2",
+          "teacher": "BAC",
+          "substitute": "Leuchter Christina",
+          "room": "160",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "9B",
+          "period": "1",
+          "teacher": "KTL",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 3.St.",
+          "kind": "move"
+        },
+        {
+          "class": "9B",
+          "period": "3",
+          "teacher": "PÖL",
+          "substitute": "Kittel Barbara",
+          "room": "156",
+          "info": "statt 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "9C",
+          "period": "1",
+          "teacher": "KOB",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf Mo(14.12.) 4.St.",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "3",
+          "teacher": "HEP",
+          "substitute": "Roch Daniel",
+          "room": "150",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "11B",
+          "period": "6",
+          "teacher": "WIN",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "6",
+          "teacher": "BOX",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "7",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "7",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "8",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "8",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "1",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "3",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "4",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "1",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "1",
+          "teacher": "BOX",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "2",
+          "teacher": "BOX",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Sons",
+          "period": "Mittag",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "033",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Sons",
+          "period": "7",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "033",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Sons",
+          "period": "8",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Sons",
+          "period": "9",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Wku",
+          "period": "7",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Wku",
+          "period": "8",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Wku",
+          "period": "9",
+          "teacher": "STR",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Wku",
+          "period": "10",
+          "teacher": "STR",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "5A",
+          "period": "3",
+          "teacher": "WOL",
+          "substitute": "Ziegler Markus",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "3",
+          "teacher": "STR",
+          "substitute": "Ziegler Markus",
+          "room": "001",
+          "info": "zusammen mit 5A(Mu)",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "4",
+          "teacher": "WOL",
+          "substitute": "Dick Andreas",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "4",
+          "teacher": "STR",
+          "substitute": "Dick Andreas",
+          "room": "001",
+          "info": "zusammen mit 5A(Mu)",
+          "kind": "ok"
+        },
+        {
+          "class": "5B",
+          "period": "6",
+          "teacher": "STR",
+          "substitute": "Bertelsmann Monika",
+          "room": "002",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "1",
+          "teacher": "KEI",
+          "substitute": "Berger Marco",
+          "room": "T1",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "2",
+          "teacher": "KEI",
+          "substitute": "Berger Marco",
+          "room": "T1",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5D",
+          "period": "1",
+          "teacher": "WRF",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "6A",
+          "period": "1",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "2",
+          "teacher": "NOS",
+          "substitute": "Noss Tobias",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "2",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "3",
+          "teacher": "KOB",
+          "substitute": "Barfuß Tobias",
+          "room": "",
+          "info": "statt Do(17.12.) 7.St. (KOB verlegt auf 5.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "6A",
+          "period": "4",
+          "teacher": "FLU",
+          "substitute": "Flurl Germaine",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "5",
+          "teacher": "PÖL",
+          "substitute": "Koberling Nicole",
+          "room": "155",
+          "info": "statt 3.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "KAL",
+          "substitute": "Kachel Wieland",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "1",
+          "teacher": "BAY",
+          "substitute": "Bayer Birgit",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "2",
+          "teacher": "NOS",
+          "substitute": "Noss Tobias",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "2",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "3",
+          "teacher": "ROC",
+          "substitute": "Hepp Lena-Maria",
+          "room": "207",
+          "info": "anstelle Klasse 10D",
+          "kind": "ok"
+        },
+        {
+          "class": "6B",
+          "period": "4",
+          "teacher": "ROC",
+          "substitute": "Roch Daniel",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6C",
+          "period": "2",
+          "teacher": "PVL",
+          "substitute": "Schweiger Stephan",
+          "room": "112",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "6C",
+          "period": "5",
+          "teacher": "STR",
+          "substitute": "Kittel Barbara",
+          "room": "112",
+          "info": "statt Do(17.12.) 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "6D",
+          "period": "1",
+          "teacher": "HEP",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 5.St.",
+          "kind": "move"
+        },
+        {
+          "class": "6D",
+          "period": "2",
+          "teacher": "PVL",
+          "substitute": "Schweiger Stephan",
+          "room": "112",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "6D",
+          "period": "5",
+          "teacher": "WRF",
+          "substitute": "Hepp Lena-Maria",
+          "room": "113",
+          "info": "statt 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "7A",
+          "period": "1",
+          "teacher": "PÖL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "7A",
+          "period": "2",
+          "teacher": "PÖL",
+          "substitute": "Schratzenstaller Andreas",
+          "room": "121",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "1",
+          "teacher": "GER",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 3.St.",
+          "kind": "move"
+        },
+        {
+          "class": "7C",
+          "period": "3",
+          "teacher": "WRF",
+          "substitute": "Gehring Angela",
+          "room": "123",
+          "info": "statt 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "5",
+          "teacher": "PVL",
+          "substitute": "Nitsche Julia",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "5",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8A",
+          "period": "6",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8B",
+          "period": "5",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8B",
+          "period": "6",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "9A",
+          "period": "2",
+          "teacher": "WRF",
+          "substitute": "Leuchter Christina",
+          "room": "160",
+          "info": "zusammen mit 9A(Mu1)",
+          "kind": "ok"
+        },
+        {
+          "class": "9A",
+          "period": "2",
+          "teacher": "BAC",
+          "substitute": "Leuchter Christina",
+          "room": "160",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "9B",
+          "period": "1",
+          "teacher": "KTL",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 3.St.",
+          "kind": "move"
+        },
+        {
+          "class": "9B",
+          "period": "3",
+          "teacher": "PÖL",
+          "substitute": "Kittel Barbara",
+          "room": "156",
+          "info": "statt 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "9C",
+          "period": "1",
+          "teacher": "KOB",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf Mo(14.12.) 4.St.",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "3",
+          "teacher": "HEP",
+          "substitute": "Roch Daniel",
+          "room": "150",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "11B",
+          "period": "6",
+          "teacher": "WIN",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "6",
+          "teacher": "BOX",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "7",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "7",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "8",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "8",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "1",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "3",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "4",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "1",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "1",
+          "teacher": "BOX",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "2",
+          "teacher": "BOX",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Sons",
+          "period": "Mittag",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "033",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Sons",
+          "period": "7",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "033",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Sons",
+          "period": "8",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Sons",
+          "period": "9",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Wku",
+          "period": "7",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Wku",
+          "period": "8",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Wku",
+          "period": "9",
+          "teacher": "STR",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Wku",
+          "period": "10",
+          "teacher": "STR",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "5A",
+          "period": "3",
+          "teacher": "WOL",
+          "substitute": "Ziegler Markus",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "3",
+          "teacher": "STR",
+          "substitute": "Ziegler Markus",
+          "room": "001",
+          "info": "zusammen mit 5A(Mu)",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "4",
+          "teacher": "WOL",
+          "substitute": "Dick Andreas",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "4",
+          "teacher": "STR",
+          "substitute": "Dick Andreas",
+          "room": "001",
+          "info": "zusammen mit 5A(Mu)",
+          "kind": "ok"
+        },
+        {
+          "class": "5B",
+          "period": "6",
+          "teacher": "STR",
+          "substitute": "Bertelsmann Monika",
+          "room": "002",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "1",
+          "teacher": "KEI",
+          "substitute": "Berger Marco",
+          "room": "T1",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "2",
+          "teacher": "KEI",
+          "substitute": "Berger Marco",
+          "room": "T1",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5D",
+          "period": "1",
+          "teacher": "WRF",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "6A",
+          "period": "1",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "2",
+          "teacher": "NOS",
+          "substitute": "Noss Tobias",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "2",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "3",
+          "teacher": "KOB",
+          "substitute": "Barfuß Tobias",
+          "room": "",
+          "info": "statt Do(17.12.) 7.St. (KOB verlegt auf 5.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "6A",
+          "period": "4",
+          "teacher": "FLU",
+          "substitute": "Flurl Germaine",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "5",
+          "teacher": "PÖL",
+          "substitute": "Koberling Nicole",
+          "room": "155",
+          "info": "statt 3.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "KAL",
+          "substitute": "Kachel Wieland",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "1",
+          "teacher": "BAY",
+          "substitute": "Bayer Birgit",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "2",
+          "teacher": "NOS",
+          "substitute": "Noss Tobias",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "2",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "3",
+          "teacher": "ROC",
+          "substitute": "Hepp Lena-Maria",
+          "room": "207",
+          "info": "anstelle Klasse 10D",
+          "kind": "ok"
+        },
+        {
+          "class": "6B",
+          "period": "4",
+          "teacher": "ROC",
+          "substitute": "Roch Daniel",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6C",
+          "period": "2",
+          "teacher": "PVL",
+          "substitute": "Schweiger Stephan",
+          "room": "112",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "6C",
+          "period": "5",
+          "teacher": "STR",
+          "substitute": "Kittel Barbara",
+          "room": "112",
+          "info": "statt Do(17.12.) 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "6D",
+          "period": "1",
+          "teacher": "HEP",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 5.St.",
+          "kind": "move"
+        },
+        {
+          "class": "6D",
+          "period": "2",
+          "teacher": "PVL",
+          "substitute": "Schweiger Stephan",
+          "room": "112",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "6D",
+          "period": "5",
+          "teacher": "WRF",
+          "substitute": "Hepp Lena-Maria",
+          "room": "113",
+          "info": "statt 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "7A",
+          "period": "1",
+          "teacher": "PÖL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "7A",
+          "period": "2",
+          "teacher": "PÖL",
+          "substitute": "Schratzenstaller Andreas",
+          "room": "121",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "1",
+          "teacher": "GER",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 3.St.",
+          "kind": "move"
+        },
+        {
+          "class": "7C",
+          "period": "3",
+          "teacher": "WRF",
+          "substitute": "Gehring Angela",
+          "room": "123",
+          "info": "statt 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "5",
+          "teacher": "PVL",
+          "substitute": "Nitsche Julia",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "5",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8A",
+          "period": "6",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8B",
+          "period": "5",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8B",
+          "period": "6",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "9A",
+          "period": "2",
+          "teacher": "WRF",
+          "substitute": "Leuchter Christina",
+          "room": "160",
+          "info": "zusammen mit 9A(Mu1)",
+          "kind": "ok"
+        },
+        {
+          "class": "9A",
+          "period": "2",
+          "teacher": "BAC",
+          "substitute": "Leuchter Christina",
+          "room": "160",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "9B",
+          "period": "1",
+          "teacher": "KTL",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 3.St.",
+          "kind": "move"
+        },
+        {
+          "class": "9B",
+          "period": "3",
+          "teacher": "PÖL",
+          "substitute": "Kittel Barbara",
+          "room": "156",
+          "info": "statt 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "9C",
+          "period": "1",
+          "teacher": "KOB",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf Mo(14.12.) 4.St.",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "3",
+          "teacher": "HEP",
+          "substitute": "Roch Daniel",
+          "room": "150",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "11B",
+          "period": "6",
+          "teacher": "WIN",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "6",
+          "teacher": "BOX",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "7",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "7",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "8",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "8",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "1",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "3",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "4",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "1",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "1",
+          "teacher": "BOX",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "2",
+          "teacher": "BOX",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Sons",
+          "period": "Mittag",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "033",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Sons",
+          "period": "7",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "033",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Sons",
+          "period": "8",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Sons",
+          "period": "9",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Wku",
+          "period": "7",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Wku",
+          "period": "8",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Wku",
+          "period": "9",
+          "teacher": "STR",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Wku",
+          "period": "10",
+          "teacher": "STR",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "5A",
+          "period": "3",
+          "teacher": "WOL",
+          "substitute": "Ziegler Markus",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "3",
+          "teacher": "STR",
+          "substitute": "Ziegler Markus",
+          "room": "001",
+          "info": "zusammen mit 5A(Mu)",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "4",
+          "teacher": "WOL",
+          "substitute": "Dick Andreas",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "4",
+          "teacher": "STR",
+          "substitute": "Dick Andreas",
+          "room": "001",
+          "info": "zusammen mit 5A(Mu)",
+          "kind": "ok"
+        },
+        {
+          "class": "5B",
+          "period": "6",
+          "teacher": "STR",
+          "substitute": "Bertelsmann Monika",
+          "room": "002",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "1",
+          "teacher": "KEI",
+          "substitute": "Berger Marco",
+          "room": "T1",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "2",
+          "teacher": "KEI",
+          "substitute": "Berger Marco",
+          "room": "T1",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5D",
+          "period": "1",
+          "teacher": "WRF",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "6A",
+          "period": "1",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "2",
+          "teacher": "NOS",
+          "substitute": "Noss Tobias",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "2",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "3",
+          "teacher": "KOB",
+          "substitute": "Barfuß Tobias",
+          "room": "",
+          "info": "statt Do(17.12.) 7.St. (KOB verlegt auf 5.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "6A",
+          "period": "4",
+          "teacher": "FLU",
+          "substitute": "Flurl Germaine",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "5",
+          "teacher": "PÖL",
+          "substitute": "Koberling Nicole",
+          "room": "155",
+          "info": "statt 3.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "KAL",
+          "substitute": "Kachel Wieland",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "1",
+          "teacher": "BAY",
+          "substitute": "Bayer Birgit",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "2",
+          "teacher": "NOS",
+          "substitute": "Noss Tobias",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "2",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "3",
+          "teacher": "ROC",
+          "substitute": "Hepp Lena-Maria",
+          "room": "207",
+          "info": "anstelle Klasse 10D",
+          "kind": "ok"
+        },
+        {
+          "class": "6B",
+          "period": "4",
+          "teacher": "ROC",
+          "substitute": "Roch Daniel",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6C",
+          "period": "2",
+          "teacher": "PVL",
+          "substitute": "Schweiger Stephan",
+          "room": "112",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "6C",
+          "period": "5",
+          "teacher": "STR",
+          "substitute": "Kittel Barbara",
+          "room": "112",
+          "info": "statt Do(17.12.) 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "6D",
+          "period": "1",
+          "teacher": "HEP",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 5.St.",
+          "kind": "move"
+        },
+        {
+          "class": "6D",
+          "period": "2",
+          "teacher": "PVL",
+          "substitute": "Schweiger Stephan",
+          "room": "112",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "6D",
+          "period": "5",
+          "teacher": "WRF",
+          "substitute": "Hepp Lena-Maria",
+          "room": "113",
+          "info": "statt 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "7A",
+          "period": "1",
+          "teacher": "PÖL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "7A",
+          "period": "2",
+          "teacher": "PÖL",
+          "substitute": "Schratzenstaller Andreas",
+          "room": "121",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "1",
+          "teacher": "GER",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 3.St.",
+          "kind": "move"
+        },
+        {
+          "class": "7C",
+          "period": "3",
+          "teacher": "WRF",
+          "substitute": "Gehring Angela",
+          "room": "123",
+          "info": "statt 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "5",
+          "teacher": "PVL",
+          "substitute": "Nitsche Julia",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "5",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8A",
+          "period": "6",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8B",
+          "period": "5",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8B",
+          "period": "6",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "9A",
+          "period": "2",
+          "teacher": "WRF",
+          "substitute": "Leuchter Christina",
+          "room": "160",
+          "info": "zusammen mit 9A(Mu1)",
+          "kind": "ok"
+        },
+        {
+          "class": "9A",
+          "period": "2",
+          "teacher": "BAC",
+          "substitute": "Leuchter Christina",
+          "room": "160",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "9B",
+          "period": "1",
+          "teacher": "KTL",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 3.St.",
+          "kind": "move"
+        },
+        {
+          "class": "9B",
+          "period": "3",
+          "teacher": "PÖL",
+          "substitute": "Kittel Barbara",
+          "room": "156",
+          "info": "statt 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "9C",
+          "period": "1",
+          "teacher": "KOB",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf Mo(14.12.) 4.St.",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "3",
+          "teacher": "HEP",
+          "substitute": "Roch Daniel",
+          "room": "150",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "11B",
+          "period": "6",
+          "teacher": "WIN",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "6",
+          "teacher": "BOX",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "7",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "7",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "8",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "8",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "1",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "3",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "4",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "1",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "1",
+          "teacher": "BOX",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "2",
+          "teacher": "BOX",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Sons",
+          "period": "Mittag",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "033",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Sons",
+          "period": "7",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "033",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Sons",
+          "period": "8",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Sons",
+          "period": "9",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Wku",
+          "period": "7",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Wku",
+          "period": "8",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Wku",
+          "period": "9",
+          "teacher": "STR",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Wku",
+          "period": "10",
+          "teacher": "STR",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "5A",
+          "period": "3",
+          "teacher": "WOL",
+          "substitute": "Ziegler Markus",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "3",
+          "teacher": "STR",
+          "substitute": "Ziegler Markus",
+          "room": "001",
+          "info": "zusammen mit 5A(Mu)",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "4",
+          "teacher": "WOL",
+          "substitute": "Dick Andreas",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5A",
+          "period": "4",
+          "teacher": "STR",
+          "substitute": "Dick Andreas",
+          "room": "001",
+          "info": "zusammen mit 5A(Mu)",
+          "kind": "ok"
+        },
+        {
+          "class": "5B",
+          "period": "6",
+          "teacher": "STR",
+          "substitute": "Bertelsmann Monika",
+          "room": "002",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "1",
+          "teacher": "KEI",
+          "substitute": "Berger Marco",
+          "room": "T1",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "2",
+          "teacher": "KEI",
+          "substitute": "Berger Marco",
+          "room": "T1",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5D",
+          "period": "1",
+          "teacher": "WRF",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "6A",
+          "period": "1",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "2",
+          "teacher": "NOS",
+          "substitute": "Noss Tobias",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "2",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "3",
+          "teacher": "KOB",
+          "substitute": "Barfuß Tobias",
+          "room": "",
+          "info": "statt Do(17.12.) 7.St. (KOB verlegt auf 5.St.)",
+          "kind": "move"
+        },
+        {
+          "class": "6A",
+          "period": "4",
+          "teacher": "FLU",
+          "substitute": "Flurl Germaine",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "5",
+          "teacher": "PÖL",
+          "substitute": "Koberling Nicole",
+          "room": "155",
+          "info": "statt 3.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6A",
+          "period": "6",
+          "teacher": "KAL",
+          "substitute": "Kachel Wieland",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "1",
+          "teacher": "BAY",
+          "substitute": "Bayer Birgit",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "2",
+          "teacher": "NOS",
+          "substitute": "Noss Tobias",
+          "room": "201",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "2",
+          "teacher": "BRF",
+          "substitute": "Barfuß Tobias",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "3",
+          "teacher": "ROC",
+          "substitute": "Hepp Lena-Maria",
+          "room": "207",
+          "info": "anstelle Klasse 10D",
+          "kind": "ok"
+        },
+        {
+          "class": "6B",
+          "period": "4",
+          "teacher": "ROC",
+          "substitute": "Roch Daniel",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6B",
+          "period": "6",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "207",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "6C",
+          "period": "2",
+          "teacher": "PVL",
+          "substitute": "Schweiger Stephan",
+          "room": "112",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "6C",
+          "period": "5",
+          "teacher": "STR",
+          "substitute": "Kittel Barbara",
+          "room": "112",
+          "info": "statt Do(17.12.) 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "6D",
+          "period": "1",
+          "teacher": "HEP",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 5.St.",
+          "kind": "move"
+        },
+        {
+          "class": "6D",
+          "period": "2",
+          "teacher": "PVL",
+          "substitute": "Schweiger Stephan",
+          "room": "112",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "6D",
+          "period": "5",
+          "teacher": "WRF",
+          "substitute": "Hepp Lena-Maria",
+          "room": "113",
+          "info": "statt 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "7A",
+          "period": "1",
+          "teacher": "PÖL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "7A",
+          "period": "2",
+          "teacher": "PÖL",
+          "substitute": "Schratzenstaller Andreas",
+          "room": "121",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "1",
+          "teacher": "GER",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 3.St.",
+          "kind": "move"
+        },
+        {
+          "class": "7C",
+          "period": "3",
+          "teacher": "WRF",
+          "substitute": "Gehring Angela",
+          "room": "123",
+          "info": "statt 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "5",
+          "teacher": "PVL",
+          "substitute": "Nitsche Julia",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "5",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8A",
+          "period": "6",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8B",
+          "period": "5",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "8B",
+          "period": "6",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "9A",
+          "period": "2",
+          "teacher": "WRF",
+          "substitute": "Leuchter Christina",
+          "room": "160",
+          "info": "zusammen mit 9A(Mu1)",
+          "kind": "ok"
+        },
+        {
+          "class": "9A",
+          "period": "2",
+          "teacher": "BAC",
+          "substitute": "Leuchter Christina",
+          "room": "160",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "9B",
+          "period": "1",
+          "teacher": "KTL",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 3.St.",
+          "kind": "move"
+        },
+        {
+          "class": "9B",
+          "period": "3",
+          "teacher": "PÖL",
+          "substitute": "Kittel Barbara",
+          "room": "156",
+          "info": "statt 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "9C",
+          "period": "1",
+          "teacher": "KOB",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf Mo(14.12.) 4.St.",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "3",
+          "teacher": "HEP",
+          "substitute": "Roch Daniel",
+          "room": "150",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "11B",
+          "period": "6",
+          "teacher": "WIN",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "6",
+          "teacher": "BOX",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "7",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "7",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "8",
+          "teacher": "WOL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11P",
+          "period": "8",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "1",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "3",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "4",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "1",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "1",
+          "teacher": "BOX",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "2",
+          "teacher": "BOX",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Sons",
+          "period": "Mittag",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "033",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Sons",
+          "period": "7",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "033",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Sons",
+          "period": "8",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Sons",
+          "period": "9",
+          "teacher": "SDT",
+          "substitute": "Schmidt Hermann",
+          "room": "",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "Wku",
+          "period": "7",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Wku",
+          "period": "8",
+          "teacher": "BAC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Wku",
+          "period": "9",
+          "teacher": "STR",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "Wku",
+          "period": "10",
+          "teacher": "STR",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        }
+      ]
+    }
+  },
+  "ticker": [
+    {
+      "heading": "",
+      "color": "",
+      "lines": [
+        "&nbsp;",
+        "&nbsp;",
+        "&nbsp;",
+        "&nbsp;",
+        "&nbsp;",
+        "&nbsp;",
+        "&nbsp;",
+        "&nbsp;"
+      ]
+    },
+    {
+      "heading": "Instrumentalunterricht",
+      "color": "#0070C0",
+      "lines": [
+        "&nbsp;",
+        "Der",
+        "Instrumentalunterricht bei Frau Schumann-Meiners muss am Mo (14.12.) und Di (15.12.)",
+        "leider entfallen.",
+        "&nbsp;"
+      ]
+    },
+    {
+      "heading": "Klassenzimmer aufstuhlen",
+      "color": "red",
+      "lines": [
+        "&nbsp;",
+        "Mo,",
+        "Mi, Fr: Stühle hoch!",
+        "Di, Do: Stühle unten lassen.",
+        "&nbsp;"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dectio – Vertretungsplan</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-soft: #263349;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cancel: #f87171;
+      --cancel-bg: rgba(248, 113, 113, 0.14);
+      --room: #fbbf24;
+      --room-bg: rgba(251, 191, 36, 0.14);
+      --exam: #c084fc;
+      --exam-bg: rgba(192, 132, 252, 0.14);
+      --move: #38bdf8;
+      --move-bg: rgba(56, 189, 248, 0.14);
+      --ok: #34d399;
+      --ok-bg: rgba(52, 211, 153, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    select, button {
+      font: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    button.active {
+      background: var(--move);
+      color: #082f49;
+      border-color: var(--move);
+      font-weight: 700;
+    }
+
+    button:hover, select:hover {
+      border-color: var(--muted);
+    }
+
+    .status-bar {
+      background: rgba(30, 41, 59, 0.6);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-bar .warn {
+      color: var(--cancel);
+      font-weight: 600;
+    }
+
+    .ticker-box {
+      max-width: 1400px;
+      width: 100%;
+      margin: 16px auto 0;
+      padding: 0 20px;
+    }
+
+    .ticker-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--room);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ticker-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+
+    .ticker-tag {
+      background: var(--room-bg);
+      color: var(--room);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    main {
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 20px 32px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      flex: 1;
+    }
+
+    main.single {
+      grid-template-columns: 1fr;
+      max-width: 900px;
+    }
+
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .day-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .day-head h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--move-bg);
+      color: var(--move);
+    }
+
+    .day-meta {
+      margin-left: auto;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .summary {
+      padding: 10px 18px;
+      background: rgba(15, 23, 42, 0.35);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .absent-box {
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .absent-pill {
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+
+    .entries {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .class-group {
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .class-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 4.2rem 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      margin-top: 4px;
+      border-left: 3px solid var(--border);
+      background: rgba(15, 23, 42, 0.35);
+    }
+
+    .row.cancel { border-left-color: var(--cancel); background: var(--cancel-bg); }
+    .row.room   { border-left-color: var(--room);   background: var(--room-bg); }
+    .row.exam   { border-left-color: var(--exam);   background: var(--exam-bg); }
+    .row.move   { border-left-color: var(--move);   background: var(--move-bg); }
+    .row.ok     { border-left-color: var(--ok);     background: var(--ok-bg); }
+
+    .period {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .period small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .details strong {
+      display: block;
+      font-size: 0.94rem;
+    }
+
+    .details span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .room-tag {
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .empty {
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Dectio</h1>
+      <span>Vertretungsplan</span>
+    </div>
+    <div class="controls">
+      <label for="classFilter" style="font-size:0.85rem;color:var(--muted)">Klasse:</label>
+      <select id="classFilter">
+        <option value="">Alle Klassen</option>
+      </select>
+      <button type="button" data-view="both" class="active">Beide Tage</button>
+      <button type="button" data-view="today">Heute</button>
+      <button type="button" data-view="tomorrow">Morgen</button>
+      <button type="button" id="refreshBtn">Aktualisieren</button>
+    </div>
+  </header>
+
+  <div class="status-bar">
+    <span id="statusText">Lade Daten…</span>
+    <span id="errorText" class="warn"></span>
+  </div>
+
+  <section class="ticker-box" id="tickerBox" hidden>
+    <div class="ticker-card" id="tickerList"></div>
+  </section>
+
+  <main id="grid">
+    <section class="day-card" id="card-today"></section>
+    <section class="day-card" id="card-tomorrow"></section>
+  </main>
+
+  <script>
+    const state = {
+      data: null,
+      selectedClass: new URLSearchParams(location.search).get("klasse") || localStorage.getItem("dectio_class") || "",
+      view: localStorage.getItem("dectio_view") || "both"
+    };
+
+    const norm = s => (s || "").replace(/\s+/g, "").toUpperCase();
+
+    function bellTime(periodStr, bells) {
+      const num = parseInt(periodStr, 10);
+      if (!num || !Array.isArray(bells) || !bells[num - 1]) return "";
+      return bells[num - 1];
+    }
+
+    function updateClassOptions(data) {
+      const select = document.getElementById("classFilter");
+      const found = new Set();
+
+      const layout = data.config?.klassen_layout || {};
+      Object.entries(layout).forEach(([grade, letters]) => {
+        if (!letters) found.add(grade);
+        else [...letters].forEach(l => found.add(grade + l));
+      });
+
+      ["today", "tomorrow"].forEach(key => {
+        const plan = data.plans?.[key];
+        (plan?.entries || []).forEach(e => found.add(norm(e.class)));
+        (plan?.absent || []).forEach(a => found.add(norm(a.class)));
+      });
+
+      const current = norm(state.selectedClass);
+      const sorted = [...found].filter(Boolean).sort((a, b) => a.localeCompare(b, "de", { numeric: true }));
+
+      select.innerHTML = '<option value="">Alle Klassen</option>' +
+        sorted.map(c => `<option value="${c}" ${c === current ? "selected" : ""}>${c}</option>`).join("");
+    }
+
+    function renderTicker(ticker) {
+      const box = document.getElementById("tickerBox");
+      const list = document.getElementById("tickerList");
+      if (!Array.isArray(ticker) || !ticker.length) {
+        box.hidden = true;
+        return;
+      }
+      box.hidden = false;
+      list.innerHTML = ticker.map(item => `
+        <div class="ticker-item">
+          ${item.heading ? `<span class="ticker-tag">${escapeHtml(item.heading)}</span>` : ""}
+          <span>${item.lines.map(escapeHtml).join(" · ")}</span>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function describeEntry(e) {
+      if (e.kind === "cancel") {
+        return {
+          title: `Entfällt (${escapeHtml(e.teacher)})`,
+          sub: escapeHtml(e.info)
+        };
+      }
+      const who = e.substitute
+        ? `${escapeHtml(e.teacher)} → <strong>${escapeHtml(e.substitute)}</strong>`
+        : escapeHtml(e.teacher);
+      return {
+        title: who || "Änderung",
+        sub: escapeHtml(e.info)
+      };
+    }
+
+    function renderPlan(containerId, plan, fallbackLabel, bells) {
+      const root = document.getElementById(containerId);
+      if (!plan) {
+        root.innerHTML = `<div class="empty">Keine Daten für ${fallbackLabel}</div>`;
+        return;
+      }
+
+      const filter = norm(state.selectedClass);
+      const entries = (plan.entries || []).filter(e => !filter || norm(e.class) === filter);
+      const absent = (plan.absent || []).filter(a => !filter || norm(a.class) === filter);
+
+      const cancels = entries.filter(e => e.kind === "cancel").length;
+      const changes = entries.length - cancels;
+
+      const grouped = new Map();
+      entries.forEach(e => {
+        const key = e.class || "Sonstige";
+        if (!grouped.has(key)) grouped.set(key, []);
+        grouped.get(key).push(e);
+      });
+
+      const groupsHtml = [...grouped.entries()].map(([cls, rows]) => {
+        rows.sort((a, b) => (parseInt(a.period, 10) || 0) - (parseInt(b.period, 10) || 0));
+        const rowsHtml = rows.map(e => {
+          const info = describeEntry(e);
+          const time = bellTime(e.period, bells);
+          return `
+            <div class="row ${escapeHtml(e.kind || "")}">
+              <div class="period">
+                ${escapeHtml(e.period)}. Std
+                ${time ? `<small>ab ${escapeHtml(time)}</small>` : ""}
+              </div>
+              <div class="details">
+                <strong>${info.title}</strong>
+                ${info.sub ? `<span>${info.sub}</span>` : ""}
+              </div>
+              ${e.room ? `<div class="room-tag">Raum ${escapeHtml(e.room)}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="class-group">
+            <div class="class-title">Klasse ${escapeHtml(cls)}</div>
+            ${rowsHtml}
+          </div>
+        `;
+      }).join("");
+
+      const absentHtml = absent.length ? `
+        <div class="absent-box">
+          <span>Abwesend:</span>
+          ${absent.map(a => `<span class="absent-pill"><strong>${escapeHtml(a.class)}</strong> (${escapeHtml(a.periods)})</span>`).join("")}
+        </div>
+      ` : "";
+
+      root.innerHTML = `
+        <div class="day-head">
+          <h2>${escapeHtml(plan.title || fallbackLabel)}</h2>
+          <span class="badge">${escapeHtml(fallbackLabel)}</span>
+          ${plan.created ? `<span class="day-meta">Stand: ${escapeHtml(plan.created)}</span>` : ""}
+        </div>
+        <div class="summary">
+          <span>${entries.length} Einträge${filter ? ` für ${escapeHtml(filter)}` : ""}</span>
+          <span>${cancels} Entfälle</span>
+          <span>${changes} Änderungen</span>
+        </div>
+        ${absentHtml}
+        <div class="entries">
+          ${groupsHtml || `<div class="empty">Keine Änderungen${filter ? ` für Klasse ${escapeHtml(filter)}` : ""}.</div>`}
+        </div>
+      `;
+    }
+
+    function applyView() {
+      const grid = document.getElementById("grid");
+      const cToday = document.getElementById("card-today");
+      const cTomorrow = document.getElementById("card-tomorrow");
+
+      document.querySelectorAll("button[data-view]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === state.view);
+      });
+
+      if (state.view === "today") {
+        grid.classList.add("single");
+        cToday.hidden = false;
+        cTomorrow.hidden = true;
+      } else if (state.view === "tomorrow") {
+        grid.classList.add("single");
+        cToday.hidden = true;
+        cTomorrow.hidden = false;
+      } else {
+        grid.classList.remove("single");
+        cToday.hidden = false;
+        cTomorrow.hidden = false;
+      }
+    }
+
+    function renderAll() {
+      if (!state.data) return;
+      const bells = state.data.config?.bells || [];
+      renderTicker(state.data.ticker);
+      renderPlan("card-today", state.data.plans?.today, "Heute", bells);
+      renderPlan("card-tomorrow", state.data.plans?.tomorrow, "Morgen", bells);
+      applyView();
+    }
+
+    async function loadState() {
+      const statusEl = document.getElementById("statusText");
+      const errorEl = document.getElementById("errorText");
+      try {
+        const res = await fetch("/api/state?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        state.data = await res.json();
+
+        const fetched = state.data.meta?.fetched_at
+          ? new Date(state.data.meta.fetched_at).toLocaleString("de-DE")
+          : "unbekannt";
+        statusEl.textContent = `Letzter Abruf: ${fetched}`;
+
+        const errs = state.data.meta?.errors || [];
+        errorEl.textContent = errs.length ? `Hinweis: ${errs.join(" | ")}` : "";
+
+        updateClassOptions(state.data);
+        renderAll();
+      } catch (err) {
+        statusEl.textContent = "Verbindung zum Server fehlgeschlagen";
+        errorEl.textContent = err.message;
+      }
+    }
+
+    document.getElementById("classFilter").addEventListener("change", e => {
+      state.selectedClass = e.target.value;
+      localStorage.setItem("dectio_class", state.selectedClass);
+      renderAll();
+    });
+
+    document.querySelectorAll("button[data-view]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.view = btn.dataset.view;
+        localStorage.setItem("dectio_view", state.view);
+        applyView();
+      });
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadState);
+
+    loadState();
+    setInterval(loadState, 60_000);
+  </script>
+</body>
+</html>
