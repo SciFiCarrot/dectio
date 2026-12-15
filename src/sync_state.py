@@ -50,12 +50,23 @@ def classify_kind(info: str, substitute: str) -> str:
   return "other"
 
 
+
+
+
+
+
+
+
+
+
+
 class PlanHTMLParser(HTMLParser):
   """Parst table.K (Abwesende) und table.k / tbody.k (Vertretungen) aus dem Plan-HTML."""
 
   def __init__(self) -> None:
     super().__init__()
     self.in_h2 = False
+    self.h2_done = False
     self.h2_parts: list[str] = []
     self.all_text: list[str] = []
 
@@ -71,13 +82,16 @@ class PlanHTMLParser(HTMLParser):
 
     self.absent: list[dict[str, str]] = []
     self.entries: list[dict[str, str]] = []
+    self._seen_entries: set[tuple[str, ...]] = set()
+    self._seen_absent: set[tuple[str, str]] = set()
 
   def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
     attr_dict = dict(attrs)
     classes = set((attr_dict.get("class") or "").split())
 
-    if tag == "h2":
+    if tag == "h2" and not self.h2_done:
       self.in_h2 = True
+      self.h2_parts = []
     elif tag == "table":
       if "K" in classes:
         self.table_mode = "absent"
@@ -95,8 +109,10 @@ class PlanHTMLParser(HTMLParser):
       self.cell_parts = []
 
   def handle_endtag(self, tag: str) -> None:
-    if tag == "h2":
+    if tag == "h2" and self.in_h2:
       self.in_h2 = False
+      if clean("".join(self.h2_parts)):
+        self.h2_done = True
     elif tag in ("th", "td") and self.cell_tag == tag:
       text = clean("".join(self.cell_parts))
       if tag == "th":
@@ -122,29 +138,35 @@ class PlanHTMLParser(HTMLParser):
   def _flush_row(self) -> None:
     if self.table_mode == "absent":
       if self.current_th:
-        self.absent.append({
-            "class": self.current_th,
-            "periods": self.current_tds[0] if self.current_tds else "",
-        })
+        periods = self.current_tds[0] if self.current_tds else ""
+        key = (self.current_th, periods)
+        if key not in self._seen_absent:
+          self._seen_absent.add(key)
+          self.absent.append({"class": self.current_th, "periods": periods})
     elif self.table_mode == "plan" and self.in_tbody_k:
       if self.current_th:
         self.current_class = self.current_th
-      if self.current_class and len(self.current_tds) >= 5:
+      # Kopfzeilen mit <th> und leeren Zellen überspringen
+      if self.current_class and not self.current_th and len(self.current_tds) >= 5:
         teacher, period, substitute, room, info = self.current_tds[:5]
-        self.entries.append({
-            "class": self.current_class,
-            "period": period,
-            "teacher": teacher,
-            "substitute": substitute,
-            "room": room,
-            "info": info,
-            "kind": classify_kind(info, substitute),
-        })
+        kind = classify_kind(info, substitute)
+        key = (self.current_class, period, teacher, substitute, room, info, kind)
+        if key not in self._seen_entries:
+          self._seen_entries.add(key)
+          self.entries.append({
+              "class": self.current_class,
+              "period": period,
+              "teacher": teacher,
+              "substitute": substitute,
+              "room": room,
+              "info": info,
+              "kind": kind,
+          })
 
   def result(self) -> dict:
     raw_title = clean("".join(self.h2_parts))
     title = re.sub(r"^Vertretungsplan f(ü|ue)r\s*", "", raw_title, flags=re.I)
-    full_text = "".join(self.all_text)
+    full_text = clean("".join(self.all_text))
     m = re.search(r"erstellt:\s*([\d.]+\s*[\d:]+)", full_text)
     return {
         "title": title,
@@ -154,16 +176,20 @@ class PlanHTMLParser(HTMLParser):
     }
 
 
-def parse_info_html(html: str) -> list[dict]:
+def parse_info_html(html_text: str) -> list[dict]:
   """Extrahiert Ticker-Zeilen aus infos_AULA.html."""
-  body_match = re.search(r"<body[^>]*>(.*)</body>", html, flags=re.I | re.S)
-  body = body_match.group(1) if body_match else html
+  body_match = re.search(r"<body[^>]*>(.*)</body>", html_text, flags=re.I | re.S)
+  body = body_match.group(1) if body_match else html_text
   body = re.sub(r"<(script|style|iframe)[^>]*>.*?</\1>", "", body, flags=re.I | re.S)
 
   groups: list[dict] = []
   cur: dict | None = None
 
-  for block in re.findall(r"<div[^>]*para-border-div[^>]*>.*?</div>|<p[^>]*>.*?</p>", body, flags=re.I | re.S):
+  for block in re.findall(
+      r"<div[^>]*para-border-div[^>]*>.*?</div>|<p[^>]*>.*?</p>",
+      body,
+      flags=re.I | re.S,
+  ):
     is_head = "para-border-div" in block.lower()
     text_with_breaks = re.sub(r"<br\s*/?>", "\n", block, flags=re.I)
     plain = re.sub(r"<[^>]+>", "", text_with_breaks)
@@ -185,6 +211,26 @@ def parse_info_html(html: str) -> list[dict]:
       cur["lines"].extend(lines)
 
   return groups
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 def build_headers() -> dict[str, str]:

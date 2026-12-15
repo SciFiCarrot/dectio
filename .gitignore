@@ -1,4 +1,25 @@
+
+# Zugangsdaten & lokale Umgebungsvariablen
 .env
-/data/*
-/__pycache__/*
-/src/__pycache/*
+.env.*
+!.env.example
+
+# Generierte Live-Daten (enthalten schulinterne Infos & Namen)
+data/
+*.json
+!package.json
+!state.example.json
+
+# Python-Cache & virtuelle Umgebungen
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Editor- & Betriebssystem-Dateien
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
