@@ -26,6 +26,13 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html {
+      /* Skaliert die Basis-Schriftgröße mit der Fensterbreite, damit auf einem
+         Full-HD-Bildschirm (1920×1080) alles deutlich größer und ohne Zoomen
+         lesbar ist, ohne auf kleinen Bildschirmen zu groß zu werden. */
+      font-size: clamp(15px, 0.85vw + 7px, 19px);
+    }
+
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
@@ -111,7 +118,7 @@
     }
 
     .ticker-box {
-      max-width: 1400px;
+      max-width: 1800px;
       width: 100%;
       margin: 16px auto 0;
       padding: 0 20px;
@@ -146,23 +153,32 @@
     }
 
     main {
-      max-width: 1400px;
+      max-width: 1800px;
       width: 100%;
       margin: 0 auto;
       padding: 18px 20px 32px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 24px;
       flex: 1;
     }
 
     main.single {
       grid-template-columns: 1fr;
-      max-width: 900px;
+      max-width: 1100px;
     }
 
     @media (max-width: 900px) {
       main { grid-template-columns: 1fr; }
+    }
+
+    /* Auf einem Full-HD-Bildschirm (>=1600px) zusätzlichen Platz gezielt für
+       mehr Lesbarkeit statt nur für mehr Leerraum nutzen. */
+    @media (min-width: 1600px) {
+      header, .status-bar { padding-left: 32px; padding-right: 32px; }
+      .class-group { padding: 14px 16px; }
+      .row { padding: 10px 14px; gap: 14px; }
+      .entries { gap: 16px; }
     }
 
     .day-card {
@@ -254,7 +270,7 @@
 
     .row {
       display: grid;
-      grid-template-columns: 4.2rem 1fr auto;
+      grid-template-columns: 5rem 1fr auto;
       align-items: center;
       gap: 10px;
       padding: 7px 10px;
