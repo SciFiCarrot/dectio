@@ -27,29 +27,30 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
-      font-size: clamp(14px, 0.75vw + 6px, 18px);
+      font-size: 16px;
     }
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.35;
+      line-height: 1.3;
       height: 100vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      cursor: default;
+      user-select: none;
     }
 
     /* ── Header ── */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 8px 16px;
+      padding: 6px 20px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 8px 16px;
+      gap: 16px;
       flex-shrink: 0;
     }
 
@@ -60,77 +61,60 @@
     }
 
     .brand h1 {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
     .brand span {
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
-    .controls {
+    .header-stats {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
+      gap: 14px;
       margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
-    select, button, .cb-label {
-      font: inherit;
-      font-size: 0.82rem;
+    .header-stats .stat-val {
       color: var(--text);
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 10px;
-      cursor: pointer;
-    }
-
-    .cb-label {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      user-select: none;
-    }
-
-    .cb-label input { accent-color: var(--muted); }
-
-    button.active {
-      background: var(--move);
-      color: #082f49;
-      border-color: var(--move);
       font-weight: 700;
     }
 
-    button:hover, select:hover {
-      border-color: var(--muted);
+    .clock {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--move);
+      margin-left: 10px;
     }
 
     /* ── Matrix-Übersicht ── */
     .matrix-bar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 6px 16px;
+      padding: 5px 20px;
       flex-shrink: 0;
       overflow-x: auto;
     }
 
-    .matrix-bar summary {
-      cursor: pointer;
-      font-size: 0.82rem;
+    .matrix-bar .matrix-title {
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--muted);
-      user-select: none;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .matrix-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 14px;
-      margin-top: 6px;
+      gap: 4px 10px;
       align-items: start;
     }
 
@@ -142,27 +126,23 @@
 
     .matrix-grade-label {
       font-weight: 800;
-      font-size: 0.82rem;
-      min-width: 2em;
+      font-size: 0.72rem;
+      min-width: 1.8em;
       text-align: right;
-      padding-right: 4px;
+      padding-right: 3px;
       color: var(--muted);
     }
 
     .matrix-cell {
-      width: 1.7em;
-      height: 1.5em;
+      width: 1.5em;
+      height: 1.3em;
       border-radius: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.7rem;
-      cursor: default;
-      position: relative;
+      font-size: 0.62rem;
     }
-
-    .matrix-cell[title] { cursor: help; }
 
     .mx-none    { background: #1b2b42; color: #4a5e78; }
     .mx-cancel  { background: rgba(248,113,113,0.5); color: #fff; }
@@ -171,9 +151,8 @@
 
     .matrix-legend {
       display: flex;
-      gap: 10px;
-      margin-left: auto;
-      font-size: 0.72rem;
+      gap: 8px;
+      font-size: 0.65rem;
       color: var(--muted);
       align-items: center;
     }
@@ -186,19 +165,19 @@
 
     .matrix-legend .swatch {
       display: inline-block;
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 2px;
     }
 
-    /* ── Main Grid ── */
+    /* ── Main Grid: Heute | Morgen ── */
     main {
       flex: 1;
       min-height: 0;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      padding: 10px 16px;
+      gap: 8px;
+      padding: 6px 12px;
       overflow: hidden;
     }
 
@@ -206,14 +185,10 @@
       grid-template-columns: 1fr;
     }
 
-    @media (max-width: 900px) {
-      main { grid-template-columns: 1fr; }
-    }
-
     .day-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -221,22 +196,21 @@
     }
 
     .day-head {
-      padding: 8px 14px;
+      padding: 5px 12px;
       border-bottom: 1px solid var(--border);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
     }
 
     .day-head h2 {
-      font-size: 1rem;
+      font-size: 0.92rem;
       font-weight: 700;
     }
 
     .badge {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       padding: 1px 8px;
       border-radius: 999px;
@@ -251,121 +225,140 @@
 
     .day-meta {
       margin-left: auto;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       color: var(--muted);
     }
 
     .summary {
-      padding: 6px 14px;
+      padding: 3px 12px;
       background: rgba(15, 23, 42, 0.35);
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       color: var(--muted);
       flex-shrink: 0;
     }
 
     .absent-box {
-      padding: 6px 14px;
+      padding: 3px 12px;
       border-bottom: 1px solid var(--border);
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       color: var(--muted);
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 8px;
+      gap: 2px 6px;
       flex-shrink: 0;
     }
 
     .absent-pill {
       background: var(--surface-soft);
       color: var(--text);
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-size: 0.75rem;
+      padding: 0px 5px;
+      border-radius: 3px;
+      font-size: 0.68rem;
     }
 
-    .entries {
-      padding: 8px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      overflow-y: auto;
+    /* ── Tabelle ── */
+    .entries-table-wrap {
       flex: 1;
       min-height: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
-    .class-group {
+    .entries-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .entries-table thead {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    .entries-table th {
       background: var(--surface-soft);
-      border-radius: 8px;
-      padding: 6px 10px;
-    }
-
-    .class-title {
-      font-weight: 800;
-      font-size: 0.88rem;
-      margin-bottom: 4px;
-      color: var(--text);
-    }
-
-    .row {
-      display: grid;
-      grid-template-columns: 4.2rem 1fr auto;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 8px;
-      border-radius: 6px;
-      margin-top: 3px;
-      border-left: 3px solid var(--border);
-      background: rgba(15, 23, 42, 0.35);
-    }
-
-    .row.cancel { border-left-color: var(--cancel); background: var(--cancel-bg); }
-    .row.room   { border-left-color: var(--room);   background: var(--room-bg); }
-    .row.exam   { border-left-color: var(--exam);   background: var(--exam-bg); }
-    .row.move   { border-left-color: var(--move);   background: var(--move-bg); }
-    .row.ok     { border-left-color: var(--ok);     background: var(--ok-bg); }
-
-    .row.past-row {
-      opacity: 0.35;
-    }
-
-    .period {
-      font-weight: 700;
-      font-size: 0.82rem;
-    }
-
-    .period small {
-      display: block;
-      font-weight: 400;
-      font-size: 0.7rem;
       color: var(--muted);
-    }
-
-    .details strong {
-      display: block;
-      font-size: 0.85rem;
-    }
-
-    .details span {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .room-tag {
+      font-size: 0.68rem;
       font-weight: 700;
-      font-size: 0.78rem;
-      background: rgba(255, 255, 255, 0.1);
-      padding: 1px 6px;
-      border-radius: 4px;
+      text-align: left;
+      padding: 3px 6px;
+      border-bottom: 1px solid var(--border);
       white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
+
+    .entries-table td {
+      padding: 3px 6px;
+      font-size: 0.78rem;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      vertical-align: middle;
+    }
+
+    /* Column widths: Std | Klasse | Art | Fach/Lehrer | Vertretung | Raum | Info */
+    .entries-table .col-period   { width: 5%; }
+    .entries-table .col-class    { width: 9%; }
+    .entries-table .col-kind     { width: 10%; }
+    .entries-table .col-teacher  { width: 17%; }
+    .entries-table .col-sub      { width: 17%; }
+    .entries-table .col-room     { width: 8%; }
+    .entries-table .col-subject  { width: 10%; }
+    .entries-table .col-info     { width: 24%; white-space: normal; }
+
+    .entries-table tr.kind-cancel    { background: var(--cancel-bg); }
+    .entries-table tr.kind-room      { background: var(--room-bg); }
+    .entries-table tr.kind-exam      { background: var(--exam-bg); }
+    .entries-table tr.kind-move      { background: var(--move-bg); }
+    .entries-table tr.kind-ok        { background: var(--ok-bg); }
+
+    .entries-table tr.past-row {
+      opacity: 0.3;
+    }
+
+    .kind-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .kind-dot.cancel { background: var(--cancel); }
+    .kind-dot.room   { background: var(--room); }
+    .kind-dot.exam   { background: var(--exam); }
+    .kind-dot.move   { background: var(--move); }
+    .kind-dot.ok     { background: var(--ok); }
+    .kind-dot.other  { background: var(--muted); }
+
+    .kind-label {
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
+    .kind-label.cancel { color: var(--cancel); }
+    .kind-label.room   { color: var(--room); }
+    .kind-label.exam   { color: var(--exam); }
+    .kind-label.move   { color: var(--move); }
+    .kind-label.ok     { color: var(--ok); }
+
+    .arrow { color: var(--muted); margin: 0 2px; }
 
     .empty {
       padding: 20px 14px;
       text-align: center;
       color: var(--muted);
+      font-size: 0.85rem;
     }
 
     /* ── Scrollende Nachrichten-Leiste ── */
@@ -373,7 +366,7 @@
       flex-shrink: 0;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      height: 38px;
+      height: 34px;
       display: flex;
       align-items: center;
       overflow: hidden;
@@ -386,7 +379,7 @@
       background: var(--room);
       color: #082f49;
       font-weight: 800;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       padding: 2px 10px;
       flex-shrink: 0;
       height: 100%;
@@ -416,14 +409,14 @@
       align-items: center;
       gap: 6px;
       padding: 0 24px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
     }
 
     .ticker-segment .ticker-tag {
       background: var(--room-bg);
       color: var(--room);
       font-weight: 700;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       padding: 1px 6px;
       border-radius: 999px;
     }
@@ -437,11 +430,6 @@
       from { transform: translateX(0); }
       to   { transform: translateX(-50%); }
     }
-
-    @media (min-width: 1600px) {
-      header { padding-left: 24px; padding-right: 24px; }
-      main { padding: 10px 24px; }
-    }
   </style>
 </head>
 <body>
@@ -450,26 +438,23 @@
       <h1>Dectio</h1>
       <span>Vertretungsplan</span>
     </div>
-    <div class="controls">
-      <label for="classFilter" style="font-size:0.78rem;color:var(--muted)">Klasse:</label>
-      <select id="classFilter">
-        <option value="">Alle Klassen</option>
-      </select>
-      <label class="cb-label" title="Vergangene Stunden anzeigen">
-        <input type="checkbox" id="showPast"> Vergangen
-      </label>
-      <button type="button" data-view="both" class="active">Beide Tage</button>
-      <button type="button" data-view="today">Heute</button>
-      <button type="button" data-view="tomorrow">Morgen</button>
-      <button type="button" id="refreshBtn">↻</button>
-    </div>
+    <div class="header-stats" id="headerStats"></div>
+    <div class="clock" id="clock"></div>
   </header>
 
   <!-- Klassen-Matrix -->
-  <details class="matrix-bar" id="matrixBar" open>
-    <summary>Klassenübersicht</summary>
+  <div class="matrix-bar" id="matrixBar">
+    <div class="matrix-title">
+      <span>KLASSENÜBERSICHT</span>
+      <div class="matrix-legend">
+        <span><span class="swatch" style="background:#1b2b42"></span>Keine</span>
+        <span><span class="swatch" style="background:rgba(248,113,113,0.6)"></span>Entfälle</span>
+        <span><span class="swatch" style="background:rgba(251,191,36,0.6)"></span>Änderungen</span>
+        <span><span class="swatch" style="background:linear-gradient(135deg,rgba(248,113,113,0.6) 50%,rgba(251,191,36,0.6) 50%)"></span>Beides</span>
+      </div>
+    </div>
     <div class="matrix-grid" id="matrixGrid"></div>
-  </details>
+  </div>
 
   <main id="grid">
     <section class="day-card" id="card-today"></section>
@@ -486,15 +471,7 @@
 
   <script>
     /* ── State ── */
-    const state = {
-      data: null,
-      selectedClass: new URLSearchParams(location.search).get("klasse")
-        || localStorage.getItem("dectio_class") || "",
-      view: localStorage.getItem("dectio_view") || "both",
-      showPast: localStorage.getItem("dectio_showPast") === "true"
-    };
-
-    document.getElementById("showPast").checked = state.showPast;
+    const state = { data: null };
 
     /* ── Helpers ── */
     const cleanText = s => String(s ?? "")
@@ -522,7 +499,6 @@
     function toMin(s) { const [a, b] = s.split(":"); return +a * 60 + +b; }
     function nowMin() { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); }
 
-    /** Is this period in the past? Only for "today" plans. */
     function isPast(periodStr, isToday) {
       if (!isToday) return false;
       const num = parseInt(periodStr, 10);
@@ -531,7 +507,6 @@
       return nowMin() > endMin;
     }
 
-    /** Parse the date from a plan title and return "Heute", "Morgen", or the date string */
     function detectDayLabel(title) {
       const m = cleanText(title).match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
       if (!m) return null;
@@ -544,25 +519,27 @@
       return cleanText(title);
     }
 
-    /* ── Class dropdown ── */
-    function updateClassOptions(data) {
-      const select = document.getElementById("classFilter");
-      const found = new Set();
-      const layout = data.config?.klassen_layout || {};
-      Object.entries(layout).forEach(([grade, letters]) => {
-        if (!letters) found.add(grade);
-        else [...letters].forEach(l => found.add(grade + l));
-      });
-      ["today", "tomorrow"].forEach(key => {
-        const plan = data.plans?.[key];
-        (plan?.entries || []).forEach(e => found.add(norm(e.class)));
-        (plan?.absent || []).forEach(a => found.add(norm(a.class)));
-      });
-      const current = norm(state.selectedClass);
-      const sorted = [...found].filter(Boolean).sort((a, b) => a.localeCompare(b, "de", { numeric: true }));
-      select.innerHTML = '<option value="">Alle Klassen</option>' +
-        sorted.map(c => `<option value="${c}" ${c === current ? "selected" : ""}>${c}</option>`).join("");
+    /** Classify the kind into a display category */
+    function kindInfo(kind) {
+      switch (kind) {
+        case "cancel": return { label: "Entfall",     css: "cancel" };
+        case "room":   return { label: "Raumänderung",css: "room" };
+        case "exam":   return { label: "Klausur",     css: "exam" };
+        case "move":   return { label: "Verlegung",   css: "move" };
+        case "ok":     return { label: "Vertretung",  css: "ok" };
+        default:       return { label: "Änderung",    css: "other" };
+      }
     }
+
+    /* ── Clock ── */
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("clock").textContent = hh + ":" + mm;
+    }
+    updateClock();
+    setInterval(updateClock, 10_000);
 
     /* ── Ticker (Laufband) ── */
     function renderTicker(ticker) {
@@ -574,7 +551,6 @@
       }
       bar.classList.remove("empty-ticker");
 
-      // Build one full copy of content
       let html = "";
       ticker.forEach((item, i) => {
         const tag = item.heading ? `<span class="ticker-tag">${escapeHtml(cleanText(item.heading))}</span>` : "";
@@ -583,10 +559,8 @@
         if (i < ticker.length - 1) html += `<span class="ticker-sep">◆</span>`;
       });
 
-      // Duplicate for seamless loop
       track.innerHTML = `<span class="ticker-unit">${html}</span><span class="ticker-sep" style="padding:0 40px">◆</span><span class="ticker-unit">${html}</span><span class="ticker-sep" style="padding:0 40px">◆</span>`;
 
-      // Calculate speed: ~80px/sec
       requestAnimationFrame(() => {
         const unitWidth = track.scrollWidth / 2;
         const duration = Math.max(unitWidth / 80, 10);
@@ -599,8 +573,7 @@
       const grid = document.getElementById("matrixGrid");
       const layout = data.config?.klassen_layout || {};
 
-      // Collect per-class info for BOTH days
-      const classInfo = new Map(); // key => { cancels: 0, changes: 0 }
+      const classInfo = new Map();
       ["today", "tomorrow"].forEach(key => {
         const plan = data.plans?.[key];
         (plan?.entries || []).forEach(e => {
@@ -620,47 +593,22 @@
         html += `<div class="matrix-grade-group"><span class="matrix-grade-label">${escapeHtml(grade)}</span>`;
 
         if (!letters) {
-          // Oberstufe: single cell
           const k = grade.toUpperCase();
           const ci = classInfo.get(k);
           const cls = cellClass(ci);
-          const tip = cellTip(k, ci);
-          html += `<div class="matrix-cell ${cls}" title="${tip}">${escapeHtml(grade)}</div>`;
+          html += `<div class="matrix-cell ${cls}">${escapeHtml(grade)}</div>`;
         } else {
           for (const l of letters) {
             const k = (grade + l).toUpperCase();
             const ci = classInfo.get(k);
             const cls = cellClass(ci);
-            const tip = cellTip(k, ci);
-            html += `<div class="matrix-cell ${cls}" title="${tip}">${escapeHtml(l)}</div>`;
+            html += `<div class="matrix-cell ${cls}">${escapeHtml(l)}</div>`;
           }
         }
         html += `</div>`;
       }
 
-      // Legend
-      html += `<div class="matrix-legend">
-        <span><span class="swatch" style="background:#1b2b42"></span>Keine</span>
-        <span><span class="swatch" style="background:rgba(248,113,113,0.6)"></span>Entfälle</span>
-        <span><span class="swatch" style="background:rgba(251,191,36,0.6)"></span>Änderungen</span>
-        <span><span class="swatch" style="background:linear-gradient(135deg,rgba(248,113,113,0.6) 50%,rgba(251,191,36,0.6) 50%)"></span>Beides</span>
-      </div>`;
-
       grid.innerHTML = html;
-
-      // Click on matrix cell -> select that class
-      grid.querySelectorAll(".matrix-cell").forEach(cell => {
-        cell.style.cursor = "pointer";
-        cell.addEventListener("click", () => {
-          const lbl = cell.title.split(":")[0].trim();
-          const val = norm(lbl);
-          const sel = document.getElementById("classFilter");
-          sel.value = val;
-          state.selectedClass = val;
-          localStorage.setItem("dectio_class", val);
-          renderAll();
-        });
-      });
     }
 
     function cellClass(ci) {
@@ -671,33 +619,7 @@
       return "mx-none";
     }
 
-    function cellTip(k, ci) {
-      if (!ci) return `${k}: Keine Änderungen`;
-      const parts = [];
-      if (ci.cancels) parts.push(`${ci.cancels} Entfall${ci.cancels > 1 ? "e" : ""}`);
-      if (ci.changes) parts.push(`${ci.changes} Änderung${ci.changes > 1 ? "en" : ""}`);
-      return `${k}: ${parts.join(", ")}`;
-    }
-
-    /* ── Plan Rendering ── */
-    function describeEntry(e) {
-      if (e.kind === "cancel") {
-        return {
-          title: `Entfällt (${escapeHtml(cleanText(e.teacher))})`,
-          sub: escapeHtml(cleanText(e.info))
-        };
-      }
-      const teacher = cleanText(e.teacher);
-      const sub = cleanText(e.substitute);
-      const who = sub
-        ? `${escapeHtml(teacher)} → <strong>${escapeHtml(sub)}</strong>`
-        : escapeHtml(teacher);
-      return {
-        title: who || "Änderung",
-        sub: escapeHtml(cleanText(e.info))
-      };
-    }
-
+    /* ── Plan Rendering as Table ── */
     function renderPlan(containerId, plan, slotKey) {
       const root = document.getElementById(containerId);
       if (!plan) {
@@ -710,49 +632,62 @@
       const isToday = dayLabel === "Heute";
       const badgeClass = dayLabel === "Morgen" ? "badge morgen" : "badge";
 
-      const filter = norm(state.selectedClass);
-      const entries = (plan.entries || []).filter(e => !filter || norm(e.class) === filter);
-      const absent = (plan.absent || []).filter(a => !filter || norm(a.class) === filter);
+      const entries = plan.entries || [];
+      const absent = plan.absent || [];
 
       const cancels = entries.filter(e => e.kind === "cancel").length;
       const changes = entries.length - cancels;
 
-      const grouped = new Map();
-      entries.forEach(e => {
-        const key = e.class || "Sonstige";
-        if (!grouped.has(key)) grouped.set(key, []);
-        grouped.get(key).push(e);
+      // Sort entries: by period, then by class
+      const sorted = [...entries].sort((a, b) => {
+        const pa = parseInt(a.period, 10) || 0;
+        const pb = parseInt(b.period, 10) || 0;
+        if (pa !== pb) return pa - pb;
+        return (a.class || "").localeCompare(b.class || "", "de", { numeric: true });
       });
 
-      const groupsHtml = [...grouped.entries()].map(([cls, rows]) => {
-        rows.sort((a, b) => (parseInt(a.period, 10) || 0) - (parseInt(b.period, 10) || 0));
-        const rowsHtml = rows.map(e => {
-          const info = describeEntry(e);
-          const time = bellTime(e.period);
-          const past = isPast(e.period, isToday);
-          const hiddenAttr = (past && !state.showPast) ? ' hidden' : '';
-          const pastClass = past ? ' past-row' : '';
-          return `
-            <div class="row ${escapeHtml(e.kind || "")}${pastClass}" data-past="${past}"${hiddenAttr}>
-              <div class="period">
-                ${escapeHtml(cleanText(e.period))}. Std
-                ${time ? `<small>ab ${escapeHtml(time)}</small>` : ""}
-              </div>
-              <div class="details">
-                <strong>${info.title}</strong>
-                ${info.sub ? `<span>${info.sub}</span>` : ""}
-              </div>
-              ${e.room ? `<div class="room-tag">R ${escapeHtml(cleanText(e.room))}</div>` : ""}
-            </div>
-          `;
-        }).join("");
+      // Determine which rows are past (only for today)
+      // Past rows go to the bottom, dimmed
+      const futureRows = [];
+      const pastRows = [];
+      for (const e of sorted) {
+        if (isPast(e.period, isToday)) pastRows.push(e);
+        else futureRows.push(e);
+      }
+      // Show future first, then past at the end
+      const orderedEntries = [...futureRows, ...pastRows];
 
-        return `
-          <div class="class-group">
-            <div class="class-title">${escapeHtml(cleanText(cls))}</div>
-            ${rowsHtml}
-          </div>
-        `;
+      // Build table rows
+      const rowsHtml = orderedEntries.map(e => {
+        const ki = kindInfo(e.kind);
+        const past = isPast(e.period, isToday);
+        const teacher = cleanText(e.teacher);
+        const substitute = cleanText(e.substitute);
+        const subject = cleanText(e.subject || "");
+        const room = cleanText(e.room);
+        const info = cleanText(e.info);
+        const time = bellTime(e.period);
+
+        // Teacher → Substitute display
+        let teacherCell = escapeHtml(teacher);
+        let subCell = "";
+        if (e.kind === "cancel") {
+          teacherCell = escapeHtml(teacher);
+          subCell = `<span style="color:var(--cancel)">—</span>`;
+        } else if (substitute) {
+          subCell = `<strong>${escapeHtml(substitute)}</strong>`;
+        }
+
+        return `<tr class="kind-${ki.css}${past ? ' past-row' : ''}">
+          <td class="col-period" style="font-weight:700">${escapeHtml(cleanText(e.period))}.${time ? `<br><span style="font-size:0.65rem;color:var(--muted);font-weight:400">${escapeHtml(time)}</span>` : ''}</td>
+          <td class="col-class" style="font-weight:700">${escapeHtml(cleanText(e.class))}</td>
+          <td class="col-kind"><span class="kind-dot ${ki.css}"></span><span class="kind-label ${ki.css}">${ki.label}</span></td>
+          <td class="col-subject">${escapeHtml(subject) || '<span style="color:var(--muted)">–</span>'}</td>
+          <td class="col-teacher">${teacherCell || '<span style="color:var(--muted)">–</span>'}</td>
+          <td class="col-sub">${subCell || '<span style="color:var(--muted)">–</span>'}</td>
+          <td class="col-room">${room ? escapeHtml(room) : '<span style="color:var(--muted)">–</span>'}</td>
+          <td class="col-info">${info ? escapeHtml(info) : ''}</td>
+        </tr>`;
       }).join("");
 
       const absentHtml = absent.length ? `
@@ -769,40 +704,105 @@
           ${plan.created ? `<span class="day-meta">Stand: ${escapeHtml(cleanText(plan.created))}</span>` : ""}
         </div>
         <div class="summary">
-          <span>${entries.length} Einträge${filter ? ` für ${escapeHtml(filter)}` : ""}</span>
+          <span>${entries.length} Einträge</span>
           <span>${cancels} Entfälle</span>
           <span>${changes} Änderungen</span>
         </div>
         ${absentHtml}
-        <div class="entries">
-          ${groupsHtml || `<div class="empty">Keine Änderungen${filter ? ` für ${escapeHtml(filter)}` : ""}.</div>`}
+        <div class="entries-table-wrap">
+          <table class="entries-table">
+            <thead>
+              <tr>
+                <th class="col-period">Std</th>
+                <th class="col-class">Klasse</th>
+                <th class="col-kind">Art</th>
+                <th class="col-subject">Fach</th>
+                <th class="col-teacher">Lehrer</th>
+                <th class="col-sub">Vertretung</th>
+                <th class="col-room">Raum</th>
+                <th class="col-info">Info</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml || `<tr><td colspan="8" class="empty">Keine Änderungen.</td></tr>`}
+            </tbody>
+          </table>
         </div>
       `;
     }
 
-    /* ── View Toggle ── */
-    function applyView() {
-      const grid = document.getElementById("grid");
-      const cToday = document.getElementById("card-today");
-      const cTomorrow = document.getElementById("card-tomorrow");
+    /* ── Auto-Scale to fit without scrolling ── */
+    function autoScale() {
+      // Measure whether the content overflows and scale the font-size
+      // We target the table rows fitting inside the available height
+      const root = document.documentElement;
+      const totalHeight = window.innerHeight;
 
-      document.querySelectorAll("button[data-view]").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.view === state.view);
+      // Get heights of fixed elements
+      const header = document.querySelector("header");
+      const matrix = document.getElementById("matrixBar");
+      const ticker = document.getElementById("tickerBar");
+
+      const fixedHeight =
+        (header ? header.offsetHeight : 0) +
+        (matrix ? matrix.offsetHeight : 0) +
+        (ticker && !ticker.classList.contains("empty-ticker") ? ticker.offsetHeight : 0) +
+        20; // padding of main
+
+      const availableForMain = totalHeight - fixedHeight;
+
+      // For each day card, check if the table overflows
+      const cards = document.querySelectorAll(".day-card");
+      let maxNeeded = 0;
+      cards.forEach(card => {
+        if (card.hidden) return;
+        const tableWrap = card.querySelector(".entries-table-wrap");
+        if (!tableWrap) return;
+        const table = tableWrap.querySelector(".entries-table");
+        if (!table) return;
+
+        // The card-head, summary, absent-box are fixed within the card
+        const cardFixedEls = card.querySelectorAll(".day-head, .summary, .absent-box");
+        let cardFixed = 0;
+        cardFixedEls.forEach(el => cardFixed += el.offsetHeight);
+
+        const tableNeeded = table.offsetHeight;
+        const totalCardNeeded = cardFixed + tableNeeded;
+
+        if (totalCardNeeded > maxNeeded) maxNeeded = totalCardNeeded;
       });
 
-      if (state.view === "today") {
-        grid.classList.add("single");
-        cToday.hidden = false;
-        cTomorrow.hidden = true;
-      } else if (state.view === "tomorrow") {
-        grid.classList.add("single");
-        cToday.hidden = true;
-        cTomorrow.hidden = false;
+      if (maxNeeded > 0 && maxNeeded > availableForMain) {
+        // Scale down
+        const scale = availableForMain / maxNeeded;
+        const newSize = Math.max(8, Math.min(16, 16 * scale));
+        root.style.fontSize = newSize + "px";
       } else {
-        grid.classList.remove("single");
-        cToday.hidden = false;
-        cTomorrow.hidden = false;
+        // Could scale up a bit, but cap at 16px
+        root.style.fontSize = "16px";
       }
+    }
+
+    /* ── Header Stats ── */
+    function renderHeaderStats(data) {
+      const stats = document.getElementById("headerStats");
+      let totalEntries = 0;
+      let totalCancels = 0;
+      let totalChanges = 0;
+      ["today", "tomorrow"].forEach(key => {
+        const plan = data.plans?.[key];
+        const entries = plan?.entries || [];
+        totalEntries += entries.length;
+        entries.forEach(e => {
+          if (e.kind === "cancel") totalCancels++;
+          else totalChanges++;
+        });
+      });
+      stats.innerHTML = `
+        <span><span class="stat-val">${totalEntries}</span> Einträge gesamt</span>
+        <span style="color:var(--cancel)"><span class="stat-val">${totalCancels}</span> Entfälle</span>
+        <span style="color:var(--room)"><span class="stat-val">${totalChanges}</span> Änderungen</span>
+      `;
     }
 
     /* ── Render All ── */
@@ -811,24 +811,34 @@
 
       renderTicker(state.data.ticker);
       renderMatrix(state.data);
+      renderHeaderStats(state.data);
 
-      // Determine which plan is actually "today" and which is "tomorrow"
-      // by parsing the dates from the plan titles
       const planA = state.data.plans?.today;
       const planB = state.data.plans?.tomorrow;
       const labelA = planA ? detectDayLabel(cleanText(planA.title)) : null;
       const labelB = planB ? detectDayLabel(cleanText(planB.title)) : null;
 
-      // If both have the same date/label, the second is a duplicate → show only one
+      const grid = document.getElementById("grid");
+      const cTomorrow = document.getElementById("card-tomorrow");
+
       if (labelA && labelB && labelA === labelB) {
+        // Same date in both → show only one card in full width
         renderPlan("card-today", planA, "Heute");
-        renderPlan("card-tomorrow", null, "Morgen");
+        cTomorrow.hidden = true;
+        grid.classList.add("single");
       } else {
         renderPlan("card-today", planA, "Heute");
         renderPlan("card-tomorrow", planB, "Morgen");
+        cTomorrow.hidden = false;
+        grid.classList.remove("single");
       }
 
-      applyView();
+      // After rendering, auto-scale to fit
+      requestAnimationFrame(() => {
+        autoScale();
+        // After scaling, re-check (font change shifts heights)
+        requestAnimationFrame(autoScale);
+      });
     }
 
     /* ── Data Loading ── */
@@ -837,38 +847,25 @@
         const res = await fetch("/api/state?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         state.data = await res.json();
-        updateClassOptions(state.data);
         renderAll();
       } catch (err) {
         console.error("Daten konnten nicht geladen werden:", err.message);
       }
     }
 
-    /* ── Events ── */
-    document.getElementById("classFilter").addEventListener("change", e => {
-      state.selectedClass = e.target.value;
-      localStorage.setItem("dectio_class", state.selectedClass);
-      renderAll();
+    /* ── Resize handler ── */
+    window.addEventListener("resize", () => {
+      if (state.data) {
+        requestAnimationFrame(() => {
+          autoScale();
+        });
+      }
     });
 
-    document.querySelectorAll("button[data-view]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.view = btn.dataset.view;
-        localStorage.setItem("dectio_view", state.view);
-        applyView();
-      });
-    });
-
-    document.getElementById("showPast").addEventListener("change", e => {
-      state.showPast = e.target.checked;
-      localStorage.setItem("dectio_showPast", state.showPast);
-      // Toggle visibility of past rows without full re-render
-      document.querySelectorAll('.row[data-past="true"]').forEach(row => {
-        row.hidden = !state.showPast;
-      });
-    });
-
-    document.getElementById("refreshBtn").addEventListener("click", loadState);
+    /* ── Re-render every minute to update "past" rows ── */
+    setInterval(() => {
+      if (state.data) renderAll();
+    }, 60_000);
 
     /* ── Init ── */
     loadState();
