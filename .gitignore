@@ -7,6 +7,7 @@
 # Generierte Live-Daten (enthalten schulinterne Infos & Namen)
 data/
 data/*
+data/state.json
 *.json
 !package.json
 !state.example.json
