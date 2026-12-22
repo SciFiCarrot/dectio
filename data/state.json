@@ -1,11 +1,7 @@
 {
   "meta": {
-    "fetched_at": "2026-12-22T15:36:03.051891+01:00",
-    "errors": [
-      "daten/ausgabe_links_AULA.html: <urlopen error timed out>",
-      "daten/ausgabe_rechts_AULA.html: <urlopen error timed out>",
-      "daten/infos_AULA.html: <urlopen error timed out>"
-    ]
+    "fetched_at": "2026-12-22T15:48:10.565476+01:00",
+    "errors": []
   },
   "config": {
     "plan_left_path": "daten/ausgabe_links_AULA.html",
@@ -64,17 +60,1002 @@
   },
   "plans": {
     "today": {
-      "title": "",
-      "created": "",
-      "absent": [],
-      "entries": []
+      "title": "Dienstag, 22.12.2026",
+      "created": "22.12. 14:30",
+      "absent": [
+        {
+          "class": "6A",
+          "periods": "3.-10."
+        },
+        {
+          "class": "6B",
+          "periods": "3.-10."
+        },
+        {
+          "class": "6C",
+          "periods": "3.-10."
+        },
+        {
+          "class": "6D",
+          "periods": "3.-10."
+        },
+        {
+          "class": "9B",
+          "periods": "1.-10."
+        },
+        {
+          "class": "9C",
+          "periods": "1.-10."
+        },
+        {
+          "class": "10C",
+          "periods": "1.-10."
+        },
+        {
+          "class": "11B",
+          "periods": "1.-10."
+        }
+      ],
+      "entries": [
+        {
+          "class": "5A",
+          "period": "6",
+          "teacher": "MAT",
+          "substitute": "Tacu Adele",
+          "room": "001",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5B",
+          "period": "6",
+          "teacher": "GRN",
+          "substitute": "Glanzberg Betina",
+          "room": "210",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "5",
+          "teacher": "WRF",
+          "substitute": "Halanke Laura",
+          "room": "003",
+          "info": "anstelle Klasse 9BC (5. Std.)",
+          "kind": "ok"
+        },
+        {
+          "class": "7A",
+          "period": "3",
+          "teacher": "BRG",
+          "substitute": "Berger Marco",
+          "room": "113",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "7A",
+          "period": "4",
+          "teacher": "BRG",
+          "substitute": "Berger Marco",
+          "room": "113",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "7A",
+          "period": "4",
+          "teacher": "HAL",
+          "substitute": "Halanke Laura",
+          "room": "112",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "7B",
+          "period": "3",
+          "teacher": "BLT",
+          "substitute": "Heindl Peter",
+          "room": "122",
+          "info": "statt 1.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "2",
+          "teacher": "PVL",
+          "substitute": "Glanzberg Betina",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "5",
+          "teacher": "GER",
+          "substitute": "Heindl Peter",
+          "room": "123",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "7C",
+          "period": "6",
+          "teacher": "GER",
+          "substitute": "Dr. Uhl Matthias",
+          "room": "123",
+          "info": "anstelle Klasse 8C (6. Std.)",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "1",
+          "teacher": "BAC",
+          "substitute": "Schweiger Kerstin",
+          "room": "AULA",
+          "info": "Vortrag KI",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "2",
+          "teacher": "WRF",
+          "substitute": "Heindl Peter",
+          "room": "AULA",
+          "info": "zusammen mit 8A(Sp)",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "2",
+          "teacher": "WES",
+          "substitute": "Heindl Peter",
+          "room": "AULA",
+          "info": "anstelle Klasse 6D (3. Std.)",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "3",
+          "teacher": "WNG",
+          "substitute": "Wenger Veronika",
+          "room": "133",
+          "info": "zusammen mit 8A(Sp1)",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "3",
+          "teacher": "WES",
+          "substitute": "Wenger Veronika",
+          "room": "133",
+          "info": "Vortrag Polizei",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "4",
+          "teacher": "BUE",
+          "substitute": "von der Lage Foelke",
+          "room": "135",
+          "info": "anstelle Klasse 6C",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "5",
+          "teacher": "HES",
+          "substitute": "Khadjavi Nadja",
+          "room": "207",
+          "info": "Workshop \"Stärken stärken\"",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "6",
+          "teacher": "DIC",
+          "substitute": "Khadjavi Nadja",
+          "room": "207",
+          "info": "Workshop \"Stärken stärken\"",
+          "kind": "ok"
+        },
+        {
+          "class": "8B",
+          "period": "2",
+          "teacher": "HES",
+          "substitute": "Heßelmann Andreas",
+          "room": "Aula",
+          "info": "Vortrag KI",
+          "kind": "ok"
+        },
+        {
+          "class": "8B",
+          "period": "3",
+          "teacher": "NIT",
+          "substitute": "von der Lage Foelke",
+          "room": "135",
+          "info": "zusammen mit 8B(Ch)",
+          "kind": "ok"
+        },
+        {
+          "class": "8B",
+          "period": "3",
+          "teacher": "SDL",
+          "substitute": "von der Lage Foelke",
+          "room": "135",
+          "info": "Generation Gaming",
+          "kind": "ok"
+        },
+        {
+          "class": "8B",
+          "period": "4",
+          "teacher": "HES",
+          "substitute": "Heßelmann Andreas",
+          "room": "133",
+          "info": "Polizei",
+          "kind": "ok"
+        },
+        {
+          "class": "8B",
+          "period": "4",
+          "teacher": "NIT",
+          "substitute": "Heßelmann Andreas",
+          "room": "133",
+          "info": "zusammen mit 8B(PhÜ8)",
+          "kind": "ok"
+        },
+        {
+          "class": "8B",
+          "period": "5",
+          "teacher": "MHR",
+          "substitute": "Muhr Daniela",
+          "room": "124",
+          "info": "Vortrag Sparkasse",
+          "kind": "ok"
+        },
+        {
+          "class": "8B",
+          "period": "6",
+          "teacher": "MHR",
+          "substitute": "Muhr Daniela",
+          "room": "124",
+          "info": "Vortrag Sparkasse",
+          "kind": "ok"
+        },
+        {
+          "class": "8C",
+          "period": "2",
+          "teacher": "KUB",
+          "substitute": "Kubátová Eva",
+          "room": "Aula",
+          "info": "Vortrag KI",
+          "kind": "ok"
+        },
+        {
+          "class": "8C",
+          "period": "3",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "124",
+          "info": "Vortrag Sparkasse",
+          "kind": "ok"
+        },
+        {
+          "class": "8C",
+          "period": "4",
+          "teacher": "TRU",
+          "substitute": "Truckenmüller Johannes",
+          "room": "124",
+          "info": "Vortrag Sparkasse",
+          "kind": "ok"
+        },
+        {
+          "class": "8C",
+          "period": "5",
+          "teacher": "KUB",
+          "substitute": "Kubátová Eva",
+          "room": "133",
+          "info": "Polizei",
+          "kind": "ok"
+        },
+        {
+          "class": "8C",
+          "period": "5",
+          "teacher": "UHL",
+          "substitute": "Kubátová Eva",
+          "room": "133",
+          "info": "zusammen mit 8C(ChÜ)",
+          "kind": "ok"
+        },
+        {
+          "class": "8C",
+          "period": "6",
+          "teacher": "KUB",
+          "substitute": "von der Lage Foelke",
+          "room": "135",
+          "info": "Generation Gaming",
+          "kind": "ok"
+        },
+        {
+          "class": "8C",
+          "period": "6",
+          "teacher": "UHL",
+          "substitute": "von der Lage Foelke",
+          "room": "135",
+          "info": "zusammen mit 8C(ChÜ)",
+          "kind": "ok"
+        },
+        {
+          "class": "10A",
+          "period": "3",
+          "teacher": "WRF",
+          "substitute": "Simon Caroline",
+          "room": "153",
+          "info": "anstatt 1. Std.",
+          "kind": "ok"
+        },
+        {
+          "class": "10A",
+          "period": "3",
+          "teacher": "BAC",
+          "substitute": "Simon Caroline",
+          "room": "153",
+          "info": "zusammen mit 10A(Mu)",
+          "kind": "ok"
+        },
+        {
+          "class": "10A",
+          "period": "6",
+          "teacher": "BUE",
+          "substitute": "",
+          "room": "145",
+          "info": "verlängerte Mittagspause",
+          "kind": "other"
+        },
+        {
+          "class": "10B",
+          "period": "6",
+          "teacher": "WRF",
+          "substitute": "",
+          "room": "008",
+          "info": "verlängerte Mittagspause",
+          "kind": "other"
+        },
+        {
+          "class": "10B",
+          "period": "7",
+          "teacher": "BAU",
+          "substitute": "Bauer Stefan",
+          "room": "152",
+          "info": "verlegt in Mittagspause",
+          "kind": "move"
+        },
+        {
+          "class": "10B",
+          "period": "8",
+          "teacher": "BRA",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 3.St.",
+          "kind": "move"
+        },
+        {
+          "class": "10D",
+          "period": "3",
+          "teacher": "UHL",
+          "substitute": "Dr. Uhl Matthias",
+          "room": "022",
+          "info": "Raumänderung",
+          "kind": "room"
+        },
+        {
+          "class": "10D",
+          "period": "4",
+          "teacher": "BLT",
+          "substitute": "Schweiger Kerstin",
+          "room": "150",
+          "info": "statt 6.St.",
+          "kind": "ok"
+        },
+        {
+          "class": "10D",
+          "period": "6",
+          "teacher": "SWK",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 4.St.",
+          "kind": "move"
+        },
+        {
+          "class": "11A",
+          "period": "5",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11A",
+          "period": "6",
+          "teacher": "PVL",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "3",
+          "teacher": "BAY",
+          "substitute": "Bayer Birgit",
+          "room": "",
+          "info": "Klausur 039",
+          "kind": "ok"
+        },
+        {
+          "class": "12",
+          "period": "3",
+          "teacher": "MAT",
+          "substitute": "Schatz Katja",
+          "room": "039",
+          "info": "anstelle Klasse 11B (1. Std.)",
+          "kind": "ok"
+        },
+        {
+          "class": "12",
+          "period": "4",
+          "teacher": "MAT",
+          "substitute": "Muhr Daniela",
+          "room": "039",
+          "info": "Klausur 039 (mit BAY)",
+          "kind": "ok"
+        },
+        {
+          "class": "12",
+          "period": "4",
+          "teacher": "BAY",
+          "substitute": "Bayer Birgit",
+          "room": "",
+          "info": "Klausur 039",
+          "kind": "ok"
+        },
+        {
+          "class": "12",
+          "period": "5",
+          "teacher": "ROC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "6",
+          "teacher": "ROC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "7",
+          "teacher": "GRN",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "8",
+          "teacher": "GRN",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "9",
+          "teacher": "BLT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "10",
+          "teacher": "BLT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "2",
+          "teacher": "GRN",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "3",
+          "teacher": "GRN",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "4",
+          "teacher": "GRN",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "7",
+          "teacher": "ROC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "8",
+          "teacher": "ROC",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "9",
+          "teacher": "BLT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "10",
+          "teacher": "BLT",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        }
+      ]
     },
     "tomorrow": {
-      "title": "",
-      "created": "",
-      "absent": [],
-      "entries": []
+      "title": "Mittwoch, 23.12.2026",
+      "created": "22.12. 14:30",
+      "absent": [
+        {
+          "class": "10C",
+          "periods": "2.-5."
+        },
+        {
+          "class": "10D",
+          "periods": "2.-5."
+        }
+      ],
+      "entries": [
+        {
+          "class": "5B",
+          "period": "3",
+          "teacher": "SEI",
+          "substitute": "Teuchner Danijela",
+          "room": "002",
+          "info": "zusammen mit 5B(NT_BÜ)",
+          "kind": "ok"
+        },
+        {
+          "class": "5B",
+          "period": "4",
+          "teacher": "TND",
+          "substitute": "Seitz Ulrike",
+          "room": "002",
+          "info": "zusammen mit 5B(E_int)",
+          "kind": "ok"
+        },
+        {
+          "class": "5C",
+          "period": "2",
+          "teacher": "KEI",
+          "substitute": "Berger Marco",
+          "room": "T1",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "6A",
+          "period": "5",
+          "teacher": "PÖL",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf 4.St.",
+          "kind": "move"
+        },
+        {
+          "class": "6C",
+          "period": "2",
+          "teacher": "PVL",
+          "substitute": "Schratzenstaller Andreas",
+          "room": "112",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "1",
+          "teacher": "STO",
+          "substitute": "Wenger Veronika",
+          "room": "124",
+          "info": "zusammen mit 8A(F)",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "2",
+          "teacher": "GZB",
+          "substitute": "Stöhr Andreas",
+          "room": "124",
+          "info": "zusammen mit 8A(L)",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "2",
+          "teacher": "STO",
+          "substitute": "Stöhr Andreas",
+          "room": "124",
+          "info": "",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "3",
+          "teacher": "KAD",
+          "substitute": "Ziegler Markus",
+          "room": "135",
+          "info": "Saniteam",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "4",
+          "teacher": "KAD",
+          "substitute": "Esch Oliver",
+          "room": "135",
+          "info": "Saniteam",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "5",
+          "teacher": "HAL",
+          "substitute": "Bachmaier Peter",
+          "room": "124",
+          "info": "zusammen mit 8A(Sm)",
+          "kind": "ok"
+        },
+        {
+          "class": "8A",
+          "period": "5",
+          "teacher": "BAC",
+          "substitute": "Bachmaier Peter",
+          "room": "124",
+          "info": "Feedback-Runde",
+          "kind": "ok"
+        },
+        {
+          "class": "8B",
+          "period": "1",
+          "teacher": "GZB",
+          "substitute": "Schweiger Stephan",
+          "room": "135",
+          "info": "zusammen mit 8B(L)",
+          "kind": "ok"
+        },
+        {
+          "class": "8B",
+          "period": "1",
+          "teacher": "STO",
+          "substitute": "Schweiger Stephan",
+          "room": "135",
+          "info": "zusammen mit 8B(L)",
+          "kind": "ok"
+        },
+        {
+          "class": "8B",
+          "period": "2",
+          "teacher": "GZB",
+          "substitute": "Kachel Wieland",
+          "room": "135",
+          "info": "zusammen mit 8B(L_2)",
+          "kind": "ok"
+        },
+        {
+          "class": "8B",
+          "period": "2",
+          "teacher": "KAL",
+          "substitute": "Kachel Wieland",
+          "room": "135",
+          "info": "zusammen mit 8B(F)",
+          "kind": "ok"
+        },
+        {
+          "class": "8B",
+          "period": "2",
+          "teacher": "STO",
+          "substitute": "Kachel Wieland",
+          "room": "135",
+          "info": "zusammen mit 8B(L)",
+          "kind": "ok"
+        },
+        {
+          "class": "8B",
+          "period": "3",
+          "teacher": "SDL",
+          "substitute": "Flurl Germaine",
+          "room": "207",
+          "info": "zusammen mit 8B(Sp1)",
+          "kind": "ok"
+        },
+        {
+          "class": "8B",
+          "period": "3",
+          "teacher": "NIT",
+          "substitute": "Flurl Germaine",
+          "room": "207",
+          "info": "Workshop \"Stärken stärken\"",
+          "kind": "ok"
+        },
+        {
+          "class": "8B",
+          "period": "4",
+          "teacher": "NIT",
+          "substitute": "Flurl Germaine",
+          "room": "207",
+          "info": "Workshop \"Stärken stärken\"",
+          "kind": "ok"
+        },
+        {
+          "class": "8B",
+          "period": "4",
+          "teacher": "SDL",
+          "substitute": "Flurl Germaine",
+          "room": "207",
+          "info": "zusammen mit 8B(Sp)",
+          "kind": "ok"
+        },
+        {
+          "class": "8B",
+          "period": "5",
+          "teacher": "BAC",
+          "substitute": "Halanke Laura",
+          "room": "133",
+          "info": "Feedback-Runde",
+          "kind": "ok"
+        },
+        {
+          "class": "8B",
+          "period": "5",
+          "teacher": "HAL",
+          "substitute": "Halanke Laura",
+          "room": "133",
+          "info": "zusammen mit 8B(Sm)",
+          "kind": "ok"
+        },
+        {
+          "class": "8C",
+          "period": "2",
+          "teacher": "RNR",
+          "substitute": "Röschner Birgit",
+          "room": "207",
+          "info": "Workshop \"Stärken stärken\"",
+          "kind": "ok"
+        },
+        {
+          "class": "8C",
+          "period": "3",
+          "teacher": "HAL",
+          "substitute": "Halanke Laura",
+          "room": "039",
+          "info": "zusammen mit 8C(Sm)",
+          "kind": "ok"
+        },
+        {
+          "class": "8C",
+          "period": "3",
+          "teacher": "BRG",
+          "substitute": "Halanke Laura",
+          "room": "039",
+          "info": "Erste Hilfe",
+          "kind": "ok"
+        },
+        {
+          "class": "8C",
+          "period": "4",
+          "teacher": "HAL",
+          "substitute": "Berger Marco",
+          "room": "039",
+          "info": "zusammen mit 8C(Sm)",
+          "kind": "ok"
+        },
+        {
+          "class": "8C",
+          "period": "4",
+          "teacher": "BRG",
+          "substitute": "Berger Marco",
+          "room": "039",
+          "info": "Erste Hilfe",
+          "kind": "ok"
+        },
+        {
+          "class": "8C",
+          "period": "5",
+          "teacher": "TRU",
+          "substitute": "Dr. Uhl Matthias",
+          "room": "015",
+          "info": "Feedback-Runde",
+          "kind": "ok"
+        },
+        {
+          "class": "9A",
+          "period": "5",
+          "teacher": "RAC",
+          "substitute": "",
+          "room": "",
+          "info": "verlegt auf Di(22.12.) 5.St.",
+          "kind": "move"
+        },
+        {
+          "class": "9B",
+          "period": "4",
+          "teacher": "GZB",
+          "substitute": "Gehring Angela",
+          "room": "154",
+          "info": "anstelle Klasse 10C (5. Std.)",
+          "kind": "ok"
+        },
+        {
+          "class": "11A",
+          "period": "5",
+          "teacher": "BHM",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "11C",
+          "period": "5",
+          "teacher": "KAD",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "3",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "035",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "12",
+          "period": "4",
+          "teacher": "MAT",
+          "substitute": "",
+          "room": "035",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "1",
+          "teacher": "BOX",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        },
+        {
+          "class": "13",
+          "period": "2",
+          "teacher": "BOX",
+          "substitute": "",
+          "room": "",
+          "info": "entfällt",
+          "kind": "cancel"
+        }
+      ]
     }
   },
-  "ticker": []
+  "ticker": [
+    {
+      "heading": "",
+      "color": "",
+      "lines": [
+        "&nbsp;",
+        "&nbsp;",
+        "&nbsp;",
+        "&nbsp;",
+        "&nbsp;",
+        "&nbsp;"
+      ]
+    },
+    {
+      "heading": "Adventsgottesdienst",
+      "color": "#00B050",
+      "lines": [
+        "&nbsp;",
+        "Am",
+        "Mittwoch, den 23.12.26, findet in der 1. Stunde in der großen Aula der",
+        "Adventsgottesdienst für die 5., 6., 7. und 9. Klassen statt.",
+        "&nbsp;",
+        "&nbsp;"
+      ]
+    },
+    {
+      "heading": "Kunst Q13-Klausuren",
+      "color": "#0070C0",
+      "lines": [
+        "&nbsp;",
+        "Am",
+        "Dienstag, den 22.12.26, finden von der 4. bis zur 6.",
+        "Stunde die Klausuren der Kurse 3ku3 Braun und 3ku4 Wenger in den Räumen 208",
+        "bzw. 212 statt.",
+        "&nbsp;"
+      ]
+    },
+    {
+      "heading": "Pausenverkauf",
+      "color": "#00B050",
+      "lines": [
+        "&nbsp;",
+        "Am",
+        "Mi, 23.12., hat der Kiosk nur in der 1. Pause geöffnet.",
+        "&nbsp;"
+      ]
+    },
+    {
+      "heading": "Unterrichtsschluss am Mittwoch",
+      "color": "#00B0F0",
+      "lines": [
+        "Am",
+        "Mi, 23.12., endet der Unterricht nach 5 regulären Stunden um 12:05 Uhr.",
+        "&nbsp;",
+        "&nbsp;"
+      ]
+    },
+    {
+      "heading": "Klassenzimmer aufstuhlen",
+      "color": "red",
+      "lines": [
+        "&nbsp;",
+        "Mo,",
+        "Mi, Fr: Stühle hoch!",
+        "Di, Do: Stühle unten lassen.",
+        "&nbsp;"
+      ]
+    }
+  ]
 }

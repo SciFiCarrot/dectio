@@ -881,14 +881,27 @@
         return a.localeCompare(b, "de");
       });
       for (const grade of grades) {
-        const classes = layout[grade];
-        if (Array.isArray(classes)) {
-          for (const c of classes) {
-            const k = norm(c);
-            if (!seen.has(k)) {
-              ordered.push({ grade, key: k, display: cleanText(c) });
-              seen.add(k);
-            }
+        const val = layout[grade];
+        let classNames = [];
+
+        if (Array.isArray(val)) {
+          // Array format: ["5a", "5b", "5c", "5d"]
+          classNames = val.map(c => cleanText(c));
+        } else if (typeof val === "string") {
+          // String format: "ABCD" → "5A", "5B", "5C", "5D"
+          // Empty string "" → just the grade itself, e.g. "11"
+          if (val === "") {
+            classNames = [grade];
+          } else {
+            classNames = [...val].map(letter => grade + letter);
+          }
+        }
+
+        for (const c of classNames) {
+          const k = norm(c);
+          if (!seen.has(k)) {
+            ordered.push({ grade, key: k, display: c });
+            seen.add(k);
           }
         }
       }
@@ -925,6 +938,11 @@
       }
 
       return ordered;
+    }
+
+    function allEntriesPast(entries, isToday) {
+      if (!isToday || entries.length === 0) return false;
+      return entries.every(e => isPast(e.period, true));
     }
 
     function countDistinctPeriods(entries) {
@@ -966,9 +984,11 @@
       const container = document.getElementById("sidebarScroll");
       let html = "";
 
-      // Count entries
+      // Count entries (today: only future/current, not all-past classes)
       let todayCount = 0, tomorrowCount = 0;
-      for (const [, v] of classMapToday) todayCount += v.entries.length;
+      for (const [, v] of classMapToday) {
+        if (!allEntriesPast(v.entries, true)) todayCount += v.entries.length;
+      }
       for (const [, v] of classMapTomorrow) tomorrowCount += v.entries.length;
 
       // ── Heute section ──
@@ -978,6 +998,8 @@
       for (const cls of allClasses) {
         const info = classMapToday.get(cls.key);
         if (!info || info.entries.length === 0) continue;
+        // Skip classes where every entry is in the past
+        if (allEntriesPast(info.entries, true)) continue;
         const isActive = isCurrentRotationItem(cls.key, "today");
         html += classRowHTML(cls, classMapToday, isActive, false);
         heuteHasRows = true;
@@ -1191,10 +1213,12 @@
 
     function buildRotationQueue(allClasses, classMapToday, classMapTomorrow, showTomorrow) {
       const queue = [];
-      // Today first, in sorted class order
+      // Today first, in sorted class order — skip classes where ALL entries are past
       for (const cls of allClasses) {
         const info = classMapToday.get(cls.key);
-        if (info && info.entries.length > 0) queue.push({ key: cls.key, day: "today" });
+        if (info && info.entries.length > 0 && !allEntriesPast(info.entries, true)) {
+          queue.push({ key: cls.key, day: "today" });
+        }
       }
       // Then tomorrow, in sorted class order
       if (showTomorrow) {
@@ -1435,14 +1459,15 @@
       state.data = {
         config: {
           klassen_layout: {
-            "5":  ["5a","5b","5c","5d"],
-            "6":  ["6a","6b","6c","6d"],
-            "7":  ["7a","7b","7c","7d"],
-            "8":  ["8a","8b","8c","8d"],
-            "9":  ["9a","9b","9c","9d"],
-            "10": ["10a","10b","10c","10d"],
-            "Q1": ["Q1"],
-            "Q2": ["Q2"]
+            "5":  "ABCD",
+            "6":  "ABCD",
+            "7":  "ABCD",
+            "8":  "ABCD",
+            "9":  "ABCD",
+            "10": "ABCD",
+            "11": "",
+            "12": "",
+            "13": ""
           }
         },
         plans: {
@@ -1450,34 +1475,34 @@
             title: "Dienstag, 22.12.2026",
             created: "22.12.2026 06:42",
             entries: [
-              { period: "1", class: "10a", kind: "cancel", subject: "Mathematik", teacher: "Fischer, B.", substitute: "", room: "", info: "entfällt" },
-              { period: "1", class: "5c",  kind: "cancel", subject: "Deutsch",    teacher: "Weber, M.",   substitute: "", room: "", info: "" },
-              { period: "2", class: "7b",  kind: "room",   subject: "Englisch",   teacher: "Fischer, B.", substitute: "", room: "204", info: "" },
-              { period: "2", class: "9a",  kind: "cancel", subject: "Erdkunde",   teacher: "Braun, H.",   substitute: "", room: "", info: "" },
-              { period: "2", class: "10b", kind: "ok",     subject: "Kunst",      teacher: "Lang, P.",    substitute: "Schmidt, R.", room: "", info: "" },
-              { period: "3", class: "8c",  kind: "ok",     subject: "Physik",     teacher: "Klein, A.",   substitute: "Müller, K.",  room: "103", info: "" },
-              { period: "3", class: "Q1",  kind: "cancel", subject: "Biologie",   teacher: "Neumann, S.", substitute: "", room: "", info: "Klausurphase" },
-              { period: "3", class: "Q1",  kind: "room",   subject: "Geschichte", teacher: "Richter, T.", substitute: "", room: "301", info: "Raumwechsel" },
-              { period: "4", class: "10a", kind: "room",   subject: "Physik",     teacher: "Bauer, D.",   substitute: "", room: "107", info: "" },
-              { period: "4", class: "6a",  kind: "ok",     subject: "Deutsch",    teacher: "Wolf, C.",    substitute: "Meyer, L.",   room: "", info: "" },
-              { period: "5", class: "5a",  kind: "cancel", subject: "Sport",      teacher: "Krüger, E.",  substitute: "", room: "", info: "Halle gesperrt" },
-              { period: "5", class: "8a",  kind: "move",   subject: "Musik",      teacher: "Schwarz, G.", substitute: "", room: "", info: "verlegt auf Fr 3. Stunde" },
-              { period: "6", class: "9b",  kind: "ok",     subject: "Chemie",     teacher: "Scholz, J.",  substitute: "Winter, F.",  room: "NW2", info: "" },
-              { period: "6", class: "7a",  kind: "cancel", subject: "Französisch",teacher: "Lorenz, M.",  substitute: "", room: "", info: "" },
-              { period: "3", class: "5b",  kind: "exam",   subject: "Mathe",      teacher: "Vogel, U.",   substitute: "", room: "Aula", info: "Nachschreibtermin" },
+              { period: "1", class: "10A", kind: "cancel", subject: "Mathematik", teacher: "Fischer, B.", substitute: "", room: "", info: "entfällt" },
+              { period: "1", class: "5C",  kind: "cancel", subject: "Deutsch",    teacher: "Weber, M.",   substitute: "", room: "", info: "" },
+              { period: "2", class: "7B",  kind: "room",   subject: "Englisch",   teacher: "Fischer, B.", substitute: "", room: "204", info: "" },
+              { period: "2", class: "9A",  kind: "cancel", subject: "Erdkunde",   teacher: "Braun, H.",   substitute: "", room: "", info: "" },
+              { period: "2", class: "10B", kind: "ok",     subject: "Kunst",      teacher: "Lang, P.",    substitute: "Schmidt, R.", room: "", info: "" },
+              { period: "3", class: "8C",  kind: "ok",     subject: "Physik",     teacher: "Klein, A.",   substitute: "Müller, K.",  room: "103", info: "" },
+              { period: "3", class: "11",  kind: "cancel", subject: "Biologie",   teacher: "Neumann, S.", substitute: "", room: "", info: "Klausurphase" },
+              { period: "3", class: "11",  kind: "room",   subject: "Geschichte", teacher: "Richter, T.", substitute: "", room: "301", info: "Raumwechsel" },
+              { period: "4", class: "10A", kind: "room",   subject: "Physik",     teacher: "Bauer, D.",   substitute: "", room: "107", info: "" },
+              { period: "4", class: "6A",  kind: "ok",     subject: "Deutsch",    teacher: "Wolf, C.",    substitute: "Meyer, L.",   room: "", info: "" },
+              { period: "5", class: "5A",  kind: "cancel", subject: "Sport",      teacher: "Krüger, E.",  substitute: "", room: "", info: "Halle gesperrt" },
+              { period: "5", class: "8A",  kind: "move",   subject: "Musik",      teacher: "Schwarz, G.", substitute: "", room: "", info: "verlegt auf Fr 3. Stunde" },
+              { period: "6", class: "9B",  kind: "ok",     subject: "Chemie",     teacher: "Scholz, J.",  substitute: "Winter, F.",  room: "NW2", info: "" },
+              { period: "6", class: "7A",  kind: "cancel", subject: "Französisch",teacher: "Lorenz, M.",  substitute: "", room: "", info: "" },
+              { period: "3", class: "5B",  kind: "exam",   subject: "Mathe",      teacher: "Vogel, U.",   substitute: "", room: "Aula", info: "Nachschreibtermin" },
             ],
             absent: [
-              { class: "10a", periods: "1-6" },
+              { class: "10A", periods: "1-6" },
             ]
           },
           tomorrow: {
             title: "Mittwoch, 23.12.2026",
             created: "22.12.2026 06:42",
             entries: [
-              { period: "1", class: "10a", kind: "ok",     subject: "Englisch",   teacher: "Meier, H.",   substitute: "Schulz, A.",  room: "", info: "" },
-              { period: "2", class: "6b",  kind: "cancel", subject: "Sport",      teacher: "Krüger, E.",  substitute: "", room: "", info: "" },
-              { period: "3", class: "8b",  kind: "room",   subject: "Informatik", teacher: "Hartmann, L.",substitute: "", room: "PC3", info: "" },
-              { period: "4", class: "Q2",  kind: "cancel", subject: "Deutsch LK", teacher: "Böhm, S.",    substitute: "", room: "", info: "Studientag" },
+              { period: "1", class: "10A", kind: "ok",     subject: "Englisch",   teacher: "Meier, H.",   substitute: "Schulz, A.",  room: "", info: "" },
+              { period: "2", class: "6B",  kind: "cancel", subject: "Sport",      teacher: "Krüger, E.",  substitute: "", room: "", info: "" },
+              { period: "3", class: "8B",  kind: "room",   subject: "Informatik", teacher: "Hartmann, L.",substitute: "", room: "PC3", info: "" },
+              { period: "4", class: "12",  kind: "cancel", subject: "Deutsch LK", teacher: "Böhm, S.",    substitute: "", room: "", info: "Studientag" },
             ],
             absent: []
           }
@@ -1493,15 +1518,23 @@
     /* ══════ Debug: Random Data Generator ══════ */
     function generateDebugData() {
       const layout = state.data?.config?.klassen_layout || {
-        "5": ["5a","5b","5c","5d"], "6": ["6a","6b","6c","6d"],
-        "7": ["7a","7b","7c","7d"], "8": ["8a","8b","8c","8d"],
-        "9": ["9a","9b","9c","9d"], "10": ["10a","10b","10c","10d"],
-        "Q1": ["Q1"], "Q2": ["Q2"]
+        "5": "ABCD", "6": "ABCD", "7": "ABCD", "8": "ABCD",
+        "9": "ABCD", "10": "ABCD", "11": "", "12": "", "13": ""
       };
 
+      // Expand layout to class names (handle both string and array format)
       const allClasses = [];
       for (const grade of Object.keys(layout)) {
-        for (const c of layout[grade]) allClasses.push(c);
+        const val = layout[grade];
+        if (Array.isArray(val)) {
+          for (const c of val) allClasses.push(c);
+        } else if (typeof val === "string") {
+          if (val === "") {
+            allClasses.push(grade);
+          } else {
+            for (const letter of val) allClasses.push(grade + letter);
+          }
+        }
       }
 
       const kinds = ["cancel", "ok", "room", "move", "exam"];
