@@ -6,606 +6,1758 @@
   <title>Dectio – Vertretungsplan</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-soft: #263349;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --bg: #0b1120;
+      --surface: #141d2f;
+      --surface-hi: #1a2740;
+      --border: #263349;
+      --text: #f0f4f8;
+      --muted: #7b8da4;
+      --dim: #3e5068;
       --cancel: #f87171;
-      --cancel-bg: rgba(248, 113, 113, 0.14);
+      --cancel-bg: rgba(248,113,113,0.12);
       --room: #fbbf24;
-      --room-bg: rgba(251, 191, 36, 0.14);
+      --room-bg: rgba(251,191,36,0.12);
       --exam: #c084fc;
-      --exam-bg: rgba(192, 132, 252, 0.14);
+      --exam-bg: rgba(192,132,252,0.12);
       --move: #38bdf8;
-      --move-bg: rgba(56, 189, 248, 0.14);
+      --move-bg: rgba(56,189,248,0.12);
       --ok: #34d399;
-      --ok-bg: rgba(52, 211, 153, 0.14);
+      --ok-bg: rgba(52,211,153,0.12);
+      --accent: #60a5fa;
+      --progress: #3b82f6;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html {
-      /* Skaliert die Basis-Schriftgröße mit der Fensterbreite, damit auf einem
-         Full-HD-Bildschirm (1920×1080) alles deutlich größer und ohne Zoomen
-         lesbar ist, ohne auf kleinen Bildschirmen zu groß zu werden. */
-      font-size: clamp(15px, 0.85vw + 7px, 19px);
-    }
+    html { font-size: 15px; }
 
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
-      min-height: 100vh;
+      line-height: 1.35;
+      height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
+      cursor: default;
+      user-select: none;
     }
 
+    /* ── Header ── */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
+      padding: 5px 16px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 12px 20px;
+      gap: 14px;
+      flex-shrink: 0;
+      height: 36px;
     }
 
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: baseline; gap: 6px; }
+    .brand h1 { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand span { color: var(--muted); font-size: 0.72rem; }
 
-    .brand h1 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .brand span {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+    .header-right {
       margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
 
-    select, button {
-      font: inherit;
-      font-size: 0.9rem;
-      color: var(--text);
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 12px;
+    .header-stats {
+      display: flex;
+      gap: 12px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .header-stats .sv { color: var(--text); font-weight: 700; }
+
+    .clock {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .day-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .day-label.morgen { background: var(--room); }
+
+    /* ── Debug Toggle ── */
+    .debug-btn {
+      background: rgba(192,132,252,0.15);
+      color: var(--exam);
+      border: 1px solid rgba(192,132,252,0.3);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.65rem;
+      font-weight: 700;
       cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: none;
+    }
+    .debug-btn:hover { background: rgba(192,132,252,0.3); }
+
+    /* ── Main Layout ── */
+    .app-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      overflow: hidden;
     }
 
-    button.active {
-      background: var(--move);
-      color: #082f49;
-      border-color: var(--move);
+    /* ── Sidebar (Klassenleiste) ── */
+    .sidebar {
+      width: 200px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .sidebar-title {
+      padding: 5px 10px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sidebar-title .legend {
+      display: flex; gap: 5px; margin-left: auto; font-weight: 400;
+    }
+
+    .sidebar-title .legend span {
+      display: flex; align-items: center; gap: 2px;
+    }
+
+    .sidebar-title .legend .dot {
+      width: 7px; height: 7px; border-radius: 2px; display: inline-block;
+    }
+
+    /* Sidebar scroll area with viewport indicator */
+    .sidebar-scroll-wrapper {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+    }
+    .sidebar-scroll::-webkit-scrollbar { display: none; }
+
+    /* Minimap / viewport indicator rail */
+    .minimap-rail {
+      width: 18px;
+      flex-shrink: 0;
+      background: rgba(0,0,0,0.25);
+      position: relative;
+      border-left: 1px solid var(--border);
+    }
+
+    .minimap-dot {
+      position: absolute;
+      left: 2px;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--dim);
+      transition: background 0.2s;
+    }
+
+    .minimap-dot.has-changes { background: var(--accent); width: 4px; height: 4px; left: 1.5px; }
+    .minimap-dot.morgen-dot.has-changes { background: var(--room); }
+    .minimap-dot.active { background: #fff; box-shadow: 0 0 6px var(--accent); width: 6px; height: 6px; left: 0; border-radius: 50%; }
+
+    /* Viewport lens on minimap */
+    .minimap-lens {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border: 1.5px solid var(--accent);
+      border-radius: 3px;
+      background: rgba(96,165,250,0.08);
+      pointer-events: none;
+      transition: top 0.2s ease, height 0.1s;
+      min-height: 10px;
+    }
+
+    /* ── Heute / Morgen section labels inside sidebar ── */
+    .sidebar-day-label {
+      padding: 4px 10px 3px;
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-day-label.heute {
+      background: rgba(96,165,250,0.08);
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-day-label.morgen-label {
+      background: rgba(251,191,36,0.08);
+      color: var(--room);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-day-label .count-pill {
+      font-size: 0.55rem;
+      padding: 1px 5px;
+      border-radius: 8px;
       font-weight: 700;
     }
 
-    button:hover, select:hover {
-      border-color: var(--muted);
-    }
+    .sidebar-day-label.heute .count-pill { background: rgba(96,165,250,0.15); color: var(--accent); }
+    .sidebar-day-label.morgen-label .count-pill { background: rgba(251,191,36,0.15); color: var(--room); }
 
-    .status-bar {
-      background: rgba(30, 41, 59, 0.6);
-      border-bottom: 1px solid var(--border);
-      padding: 8px 20px;
-      font-size: 0.85rem;
-      color: var(--muted);
+    /* ── Class rows ── */
+    .class-row {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
+      align-items: center;
+      padding: 2px 10px;
+      gap: 5px;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.15s;
+      min-height: 22px;
     }
 
-    .status-bar .warn {
-      color: var(--cancel);
+    .class-row:hover { background: var(--surface-hi); }
+
+    .class-row.active {
+      background: var(--surface-hi);
+    }
+
+    .class-row.morgen-row {
+      opacity: 0.75;
+    }
+    .class-row.morgen-row:hover { opacity: 1; }
+    .class-row.morgen-row.active { opacity: 1; }
+
+    /* Progress bar on active class */
+    .class-row .progress-bg {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: rgba(59,130,246,0.15);
+      transition: width 0.3s linear;
+      pointer-events: none;
+      border-radius: 0 3px 3px 0;
+    }
+
+    .class-row.active .progress-bg {
+      background: rgba(59,130,246,0.28);
+    }
+
+    .class-row.morgen-row .progress-bg { background: rgba(251,191,36,0.10); }
+    .class-row.morgen-row.active .progress-bg { background: rgba(251,191,36,0.22); }
+
+    .class-row .active-indicator {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--progress);
+      border-radius: 0 2px 2px 0;
+      display: none;
+      box-shadow: 0 0 6px rgba(59,130,246,0.5);
+    }
+
+    .class-row.active .active-indicator { display: block; }
+    .class-row.morgen-row.active .active-indicator { background: var(--room); box-shadow: 0 0 6px rgba(251,191,36,0.5); }
+
+    .class-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      min-width: 2.8em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .class-badges {
+      display: flex;
+      gap: 3px;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .class-badge {
+      font-size: 0.56rem;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 3px;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    .class-badge.cancel { background: var(--cancel-bg); color: var(--cancel); }
+    .class-badge.room   { background: var(--room-bg);   color: var(--room);   }
+    .class-badge.exam   { background: var(--exam-bg);   color: var(--exam);   }
+    .class-badge.move   { background: var(--move-bg);   color: var(--move);   }
+    .class-badge.ok     { background: var(--ok-bg);     color: var(--ok);     }
+    .class-badge.other  { background: rgba(148,163,184,0.12); color: var(--muted); }
+
+    .class-count {
+      font-size: 0.6rem;
+      color: var(--muted);
+      margin-left: auto;
+      position: relative;
+      z-index: 1;
       font-weight: 600;
     }
 
-    .ticker-box {
-      max-width: 1800px;
-      width: 100%;
-      margin: 16px auto 0;
-      padding: 0 20px;
+    /* ── Dual Focus Panels ── */
+    .dual-panels {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      gap: 0;
+      overflow: hidden;
     }
 
-    .ticker-card {
+    .focus-panel {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .focus-panel + .focus-panel {
+      border-left: 1px solid var(--border);
+    }
+
+    .focus-header {
+      padding: 10px 20px 8px;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-shrink: 0;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--room);
-      border-radius: 10px;
-      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .focus-class {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .focus-day-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .focus-day-tag.heute { background: rgba(96,165,250,0.15); color: var(--accent); }
+    .focus-day-tag.morgen { background: rgba(251,191,36,0.15); color: var(--room); }
+
+    .focus-summary {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      gap: 12px;
+    }
+
+    .focus-summary .fs-cancel { color: var(--cancel); }
+    .focus-summary .fs-change { color: var(--room); }
+
+    .focus-timer {
+      margin-left: auto;
+      font-size: 0.7rem;
+      color: var(--dim);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .focus-timer-bar {
+      width: 80px;
+      height: 5px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .focus-timer-fill {
+      height: 100%;
+      background: var(--progress);
+      border-radius: 2px;
+      transition: width 0.3s linear;
+    }
+
+    .focus-panel.morgen-panel .focus-timer-fill { background: var(--room); }
+
+    .focus-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 20px 10px;
+    }
+
+    .focus-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      font-size: 1.2rem;
+      color: var(--dim);
+    }
+
+    /* ── Entry Cards ── */
+    .entry-cards {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .ticker-item {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 8px;
-      font-size: 0.92rem;
-    }
-
-    .ticker-tag {
-      background: var(--room-bg);
-      color: var(--room);
-      font-weight: 700;
-      font-size: 0.8rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    main {
-      max-width: 1800px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 18px 20px 32px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      flex: 1;
-    }
-
-    main.single {
-      grid-template-columns: 1fr;
-      max-width: 1100px;
-    }
-
-    @media (max-width: 900px) {
-      main { grid-template-columns: 1fr; }
-    }
-
-    /* Auf einem Full-HD-Bildschirm (>=1600px) zusätzlichen Platz gezielt für
-       mehr Lesbarkeit statt nur für mehr Leerraum nutzen. */
-    @media (min-width: 1600px) {
-      header, .status-bar { padding-left: 32px; padding-right: 32px; }
-      .class-group { padding: 14px 16px; }
-      .row { padding: 10px 14px; gap: 14px; }
-      .entries { gap: 16px; }
-    }
-
-    .day-card {
+    .entry-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .day-head {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .day-head h2 {
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .badge {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: var(--move-bg);
-      color: var(--move);
-    }
-
-    .day-meta {
-      margin-left: auto;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .summary {
-      padding: 10px 18px;
-      background: rgba(15, 23, 42, 0.35);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .absent-box {
-      padding: 10px 18px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.86rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 12px;
-    }
-
-    .absent-pill {
-      background: var(--surface-soft);
-      color: var(--text);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-    }
-
-    .entries {
-      padding: 14px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .class-group {
-      background: var(--surface-soft);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-
-    .class-title {
-      font-weight: 800;
-      font-size: 1rem;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .row {
-      display: grid;
-      grid-template-columns: 5rem 1fr auto;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 10px;
       border-radius: 8px;
-      margin-top: 4px;
-      border-left: 3px solid var(--border);
-      background: rgba(15, 23, 42, 0.35);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 50px 1fr;
+      gap: 4px 14px;
+      align-items: start;
+      transition: opacity 0.3s;
+      border-left: 3px solid transparent;
     }
 
-    .row.cancel { border-left-color: var(--cancel); background: var(--cancel-bg); }
-    .row.room   { border-left-color: var(--room);   background: var(--room-bg); }
-    .row.exam   { border-left-color: var(--exam);   background: var(--exam-bg); }
-    .row.move   { border-left-color: var(--move);   background: var(--move-bg); }
-    .row.ok     { border-left-color: var(--ok);     background: var(--ok-bg); }
+    .entry-card.kind-cancel { border-left-color: var(--cancel); }
+    .entry-card.kind-room   { border-left-color: var(--room);   }
+    .entry-card.kind-exam   { border-left-color: var(--exam);   }
+    .entry-card.kind-move   { border-left-color: var(--move);   }
+    .entry-card.kind-ok     { border-left-color: var(--ok);     }
 
-    .period {
+    .entry-card.past { opacity: 0.35; }
+
+    .entry-period {
+      font-size: 1.5rem;
+      font-weight: 900;
+      grid-row: span 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .entry-period .bell {
+      font-size: 0.6rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .entry-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .entry-kind-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+
+    .entry-kind-badge.cancel { background: var(--cancel-bg); color: var(--cancel); }
+    .entry-kind-badge.room   { background: var(--room-bg);   color: var(--room);   }
+    .entry-kind-badge.exam   { background: var(--exam-bg);   color: var(--exam);   }
+    .entry-kind-badge.move   { background: var(--move-bg);   color: var(--move);   }
+    .entry-kind-badge.ok     { background: var(--ok-bg);     color: var(--ok);     }
+    .entry-kind-badge.other  { background: rgba(148,163,184,0.12); color: var(--muted); }
+
+    .entry-subject {
       font-weight: 700;
       font-size: 0.9rem;
     }
 
-    .period small {
-      display: block;
-      font-weight: 400;
-      font-size: 0.75rem;
+    .entry-details {
+      display: flex;
+      gap: 14px;
+      font-size: 0.78rem;
       color: var(--muted);
+      flex-wrap: wrap;
     }
 
-    .details strong {
-      display: block;
-      font-size: 0.94rem;
-    }
-
-    .details span {
-      font-size: 0.84rem;
+    .entry-details .ed-label {
       color: var(--muted);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      margin-right: 3px;
     }
 
-    .room-tag {
-      font-weight: 700;
-      font-size: 0.85rem;
-      background: rgba(255, 255, 255, 0.1);
-      padding: 2px 8px;
+    .entry-details .ed-val { color: var(--text); font-weight: 600; }
+    .entry-details .ed-strike { text-decoration: line-through; opacity: 0.5; }
+    .entry-details .ed-arrow { color: var(--accent); margin: 0 2px; }
+
+    .entry-info {
+      grid-column: 1 / -1;
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    /* Absent box */
+    .absent-box {
+      margin-top: 10px;
+      padding: 6px 10px;
+      background: var(--cancel-bg);
+      border: 1px solid rgba(248,113,113,0.2);
       border-radius: 6px;
-      white-space: nowrap;
+      font-size: 0.72rem;
+      color: var(--cancel);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
     }
 
-    .empty {
-      padding: 28px 18px;
-      text-align: center;
-      color: var(--muted);
+    .absent-box strong { margin-right: 2px; }
+
+    /* ── Ticker ── */
+    .ticker-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      height: 30px;
+      overflow: hidden;
     }
+
+    .ticker-bar.empty-ticker { display: none; }
+
+    .ticker-label {
+      background: var(--room);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 0.65rem;
+      padding: 0 10px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+
+    .ticker-track-wrap {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: tickerScroll 30s linear infinite;
+      font-size: 0.72rem;
+    }
+
+    @keyframes tickerScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .ticker-segment { padding: 0 12px; color: var(--text); }
+    .ticker-tag { font-weight: 700; color: var(--room); margin-right: 6px; }
+    .ticker-sep { color: var(--dim); padding: 0 4px; }
+
+    /* ── Transitions ── */
+    .fade-enter { animation: fadeIn 0.3s ease-out; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Scrollbar (focus body) ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* ── Debug Panel ── */
+    .debug-panel {
+      display: none;
+      position: fixed;
+      top: 40px;
+      right: 10px;
+      background: var(--surface);
+      border: 1px solid var(--exam);
+      border-radius: 8px;
+      padding: 10px 14px;
+      z-index: 100;
+      font-size: 0.72rem;
+      min-width: 220px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .debug-panel.open { display: block; }
+    .debug-panel h3 { color: var(--exam); font-size: 0.75rem; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .debug-panel label { display: block; margin-bottom: 5px; color: var(--muted); }
+    .debug-panel input[type="range"] { width: 100%; accent-color: var(--exam); }
+    .debug-panel button {
+      margin-top: 6px;
+      background: rgba(192,132,252,0.2);
+      color: var(--exam);
+      border: 1px solid rgba(192,132,252,0.4);
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.68rem;
+      cursor: pointer;
+      width: 100%;
+    }
+    .debug-panel button:hover { background: rgba(192,132,252,0.35); }
+    .debug-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+    .debug-val { color: var(--text); font-weight: 700; }
   </style>
 </head>
 <body>
+
   <header>
     <div class="brand">
       <h1>Dectio</h1>
       <span>Vertretungsplan</span>
     </div>
-    <div class="controls">
-      <label for="classFilter" style="font-size:0.85rem;color:var(--muted)">Klasse:</label>
-      <select id="classFilter">
-        <option value="">Alle Klassen</option>
-      </select>
-      <button type="button" data-view="both" class="active">Beide Tage</button>
-      <button type="button" data-view="today">Heute</button>
-      <button type="button" data-view="tomorrow">Morgen</button>
-      <button type="button" id="refreshBtn">Aktualisieren</button>
+    <div class="header-right">
+      <div class="header-stats" id="headerStats"></div>
+      <span class="day-label" id="dayLabel">Heute</span>
+      <div class="clock" id="clock"></div>
+      <button class="debug-btn" id="debugBtn" onclick="toggleDebugPanel()">🧪 Debug</button>
     </div>
   </header>
 
-  <div class="status-bar">
-    <span id="statusText">Lade Daten…</span>
-    <span id="errorText" class="warn"></span>
+  <div class="app-body">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="sidebar-title">
+        <span>Klassen</span>
+        <div class="legend">
+          <span><span class="dot" style="background:var(--cancel)"></span>⊘</span>
+          <span><span class="dot" style="background:var(--ok)"></span>↔</span>
+          <span><span class="dot" style="background:var(--room)"></span>🚪</span>
+          <span><span class="dot" style="background:var(--move)"></span>⤻</span>
+          <span><span class="dot" style="background:var(--exam)"></span>✎</span>
+        </div>
+      </div>
+
+      <div class="sidebar-scroll-wrapper">
+        <div class="sidebar-scroll" id="sidebarScroll">
+          <!-- Filled by JS -->
+        </div>
+        <div class="minimap-rail" id="minimapRail">
+          <div class="minimap-lens" id="minimapLens"></div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Dual Focus Panels -->
+    <div class="dual-panels">
+      <!-- Heute Panel -->
+      <div class="focus-panel heute-panel" id="panelToday">
+        <div class="focus-header">
+          <span class="focus-class" id="focusClassToday">—</span>
+          <span class="focus-day-tag heute" id="focusDayTagToday">Heute</span>
+          <div class="focus-summary" id="focusSummaryToday"></div>
+          <div class="focus-timer">
+            <div class="focus-timer-bar"><div class="focus-timer-fill" id="timerFillToday"></div></div>
+          </div>
+        </div>
+        <div class="focus-body" id="focusBodyToday">
+          <div class="focus-empty">Lade Vertretungsplan…</div>
+        </div>
+      </div>
+
+      <!-- Morgen Panel -->
+      <div class="focus-panel morgen-panel" id="panelTomorrow">
+        <div class="focus-header">
+          <span class="focus-class" id="focusClassTomorrow">—</span>
+          <span class="focus-day-tag morgen" id="focusDayTagTomorrow">Morgen</span>
+          <div class="focus-summary" id="focusSummaryTomorrow"></div>
+          <div class="focus-timer">
+            <div class="focus-timer-bar"><div class="focus-timer-fill" id="timerFillTomorrow"></div></div>
+          </div>
+        </div>
+        <div class="focus-body" id="focusBodyTomorrow">
+          <div class="focus-empty">Lade…</div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <section class="ticker-box" id="tickerBox" hidden>
-    <div class="ticker-card" id="tickerList"></div>
-  </section>
+  <div class="ticker-bar empty-ticker" id="tickerBar">
+    <div class="ticker-label">Info</div>
+    <div class="ticker-track-wrap">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+  </div>
 
-  <main id="grid">
-    <section class="day-card" id="card-today"></section>
-    <section class="day-card" id="card-tomorrow"></section>
-  </main>
+  <!-- Debug Panel -->
+  <div class="debug-panel" id="debugPanel">
+    <h3>🧪 Debug-Modus</h3>
+    <div class="debug-row">
+      <label>Klassen mit Vertretung</label>
+      <span class="debug-val" id="dbgClassCount">8</span>
+    </div>
+    <input type="range" id="dbgClassSlider" min="0" max="20" value="8" oninput="document.getElementById('dbgClassCount').textContent=this.value">
+    <div class="debug-row" style="margin-top:6px">
+      <label>Einträge pro Klasse (max)</label>
+      <span class="debug-val" id="dbgEntryCount">4</span>
+    </div>
+    <input type="range" id="dbgEntrySlider" min="1" max="10" value="4" oninput="document.getElementById('dbgEntryCount').textContent=this.value">
+    <div class="debug-row" style="margin-top:6px">
+      <label>Morgen-Einträge</label>
+      <span class="debug-val" id="dbgTomorrowCount">4</span>
+    </div>
+    <input type="range" id="dbgTomorrowSlider" min="0" max="15" value="4" oninput="document.getElementById('dbgTomorrowCount').textContent=this.value">
+    <button onclick="generateDebugData()">⚡ Zufällige Vertretungen generieren</button>
+    <button onclick="generateDebugData(); toggleDebugPanel()" style="margin-top:3px">Generieren & schließen</button>
+  </div>
 
   <script>
+    /* ══════ Debug Mode ══════ */
+    let debugMode = new URLSearchParams(location.search).has("debug");
+
+    if (debugMode) {
+      document.getElementById("debugBtn").style.display = "";
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.ctrlKey && e.key === "d") {
+        e.preventDefault();
+        debugMode = true;
+        document.getElementById("debugBtn").style.display = "";
+        toggleDebugPanel();
+      }
+    });
+
+    function toggleDebugPanel() {
+      document.getElementById("debugPanel").classList.toggle("open");
+    }
+
+    /* ══════ Constants ══════ */
+    const BASE_TIME_MS = 4000;
+    const PER_ENTRY_MS = 1500;
+    const SCROLL_SPEED = 0.4; // px per frame (~60fps) for sidebar ping-pong
+
+    /* ══════ State ══════ */
     const state = {
       data: null,
-      selectedClass: new URLSearchParams(location.search).get("klasse") || localStorage.getItem("dectio_class") || "",
-      view: localStorage.getItem("dectio_view") || "both"
+      today: {
+        queue: [],
+        currentIdx: -1,
+        elapsed: 0,
+        duration: 0,
+        intervalId: null,
+        paused: false,
+        pauseTimeout: null,
+        classMap: new Map(),
+        plan: null,
+        dayLabel: "Heute",
+      },
+      tomorrow: {
+        queue: [],
+        currentIdx: -1,
+        elapsed: 0,
+        duration: 0,
+        intervalId: null,
+        paused: false,
+        pauseTimeout: null,
+        classMap: new Map(),
+        plan: null,
+        dayLabel: "Morgen",
+      },
+      sidebar: {
+        scrollDir: 1,
+        scrollAnimId: null,
+      }
     };
 
-
+    /* ══════ Helpers ══════ */
     const cleanText = s => String(s ?? "")
-  .replace(/&nbsp;/gi, " ")
-  .replace(/\u00a0/g, " ")
-  .replace(/\s+/g, " ")
-  .trim();
+      .replace(/&nbsp;/gi, " ")
+      .replace(/\u00a0/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
 
     const norm = s => cleanText(s).replace(/\s+/g, "").toUpperCase();
 
+    const escapeHtml = str => String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
 
-    function detectDayLabel(title, fallbackLabel) {
-  const m = cleanText(title).match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
-  if (!m) return fallbackLabel;
-  const target = new Date(+m[3], +m[2] - 1, +m[1]);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const diffDays = Math.round((target - today) / 864e5);
-  if (diffDays === 0) return "Heute";
-  if (diffDays === 1) return "Morgen";
-  return fallbackLabel;
-}
+    const safeId = s => "cr-" + s.replace(/[^a-zA-Z0-9]/g, "_");
 
+    const BELLS = ['7:50','8:35','9:35','10:20','11:20','12:05','13:35','14:20','15:05','15:50'];
 
-
-    function bellTime(periodStr, bells) {
+    function bellTime(periodStr) {
       const num = parseInt(periodStr, 10);
-      if (!num || !Array.isArray(bells) || !bells[num - 1]) return "";
-      return bells[num - 1];
+      if (!num || !BELLS[num - 1]) return "";
+      return BELLS[num - 1];
     }
 
-    function updateClassOptions(data) {
-      const select = document.getElementById("classFilter");
-      const found = new Set();
+    function toMin(s) { const [a, b] = s.split(":"); return +a * 60 + +b; }
+    function nowMin() { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); }
 
-      const layout = data.config?.klassen_layout || {};
-      Object.entries(layout).forEach(([grade, letters]) => {
-        if (!letters) found.add(grade);
-        else [...letters].forEach(l => found.add(grade + l));
-      });
-
-      ["today", "tomorrow"].forEach(key => {
-        const plan = data.plans?.[key];
-        (plan?.entries || []).forEach(e => found.add(norm(e.class)));
-        (plan?.absent || []).forEach(a => found.add(norm(a.class)));
-      });
-
-      const current = norm(state.selectedClass);
-      const sorted = [...found].filter(Boolean).sort((a, b) => a.localeCompare(b, "de", { numeric: true }));
-
-      select.innerHTML = '<option value="">Alle Klassen</option>' +
-        sorted.map(c => `<option value="${c}" ${c === current ? "selected" : ""}>${c}</option>`).join("");
+    function isPast(periodStr, isToday) {
+      if (!isToday) return false;
+      const num = parseInt(periodStr, 10);
+      if (!num || !BELLS[num - 1]) return false;
+      const endMin = toMin(BELLS[num - 1]) + 45;
+      return nowMin() > endMin;
     }
 
+    function allEntriesPast(entries, isToday) {
+      if (!isToday || entries.length === 0) return false;
+      return entries.every(e => isPast(e.period, true));
+    }
+
+    function detectDayLabel(title) {
+      const m = cleanText(title).match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+      if (!m) return null;
+      const target = new Date(+m[3], +m[2] - 1, +m[1]);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const diffDays = Math.round((target - today) / 864e5);
+      if (diffDays === 0) return "Heute";
+      if (diffDays === 1) return "Morgen";
+      return cleanText(title);
+    }
+
+    function kindInfo(kind) {
+      switch (kind) {
+        case "cancel": return { label: "Entfall",    icon: "⊘", css: "cancel" };
+        case "room":   return { label: "Raum",       icon: "🚪", css: "room" };
+        case "exam":   return { label: "Klausur",    icon: "✎", css: "exam" };
+        case "move":   return { label: "Verlegung",  icon: "⤻", css: "move" };
+        case "ok":     return { label: "Vertretung", icon: "↔", css: "ok" };
+        default:       return { label: "Änderung",   icon: "•", css: "other" };
+      }
+    }
+
+    /* ══════ Clock ══════ */
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("clock").textContent = hh + ":" + mm;
+    }
+    updateClock();
+    setInterval(updateClock, 10_000);
+
+    /* ══════ Ticker ══════ */
     function renderTicker(ticker) {
-      const box = document.getElementById("tickerBox");
-      const list = document.getElementById("tickerList");
+      const bar = document.getElementById("tickerBar");
+      const track = document.getElementById("tickerTrack");
       if (!Array.isArray(ticker) || !ticker.length) {
-        box.hidden = true;
+        bar.classList.add("empty-ticker");
         return;
       }
-      box.hidden = false;
-      list.innerHTML = ticker.map(item => `
-        <div class="ticker-item">
-          ${item.heading ? `<span class="ticker-tag">${escapeHtml(item.heading)}</span>` : ""}
-          <span>${item.lines.map(escapeHtml).join(" · ")}</span>
-        </div>
-      `).join("");
-    }
+      bar.classList.remove("empty-ticker");
 
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function describeEntry(e) {
-      if (e.kind === "cancel") {
-        return {
-          title: `Entfällt (${escapeHtml(e.teacher)})`,
-          sub: escapeHtml(e.info)
-        };
-      }
-      const who = e.substitute
-        ? `${escapeHtml(e.teacher)} → <strong>${escapeHtml(e.substitute)}</strong>`
-        : escapeHtml(e.teacher);
-      return {
-        title: who || "Änderung",
-        sub: escapeHtml(e.info)
-      };
-    }
-
-    function renderPlan(containerId, plan, fallbackLabel, bells) {
-      const root = document.getElementById(containerId);
-      if (!plan) {
-        root.innerHTML = `<div class="empty">Keine Daten für ${fallbackLabel}</div>`;
-        return;
-      }
-
-      const headingTitle = cleanText(plan.title) || fallbackLabel;
-      const badgeLabel = detectDayLabel(headingTitle, fallbackLabel);
-
-      const filter = norm(state.selectedClass);
-      const entries = (plan.entries || []).filter(e => !filter || norm(e.class) === filter);
-      const absent = (plan.absent || []).filter(a => !filter || norm(a.class) === filter);
-
-      const cancels = entries.filter(e => e.kind === "cancel").length;
-      const changes = entries.length - cancels;
-
-      const grouped = new Map();
-      entries.forEach(e => {
-        const key = e.class || "Sonstige";
-        if (!grouped.has(key)) grouped.set(key, []);
-        grouped.get(key).push(e);
+      let html = "";
+      ticker.forEach((item, i) => {
+        const tag = item.heading ? `<span class="ticker-tag">${escapeHtml(cleanText(item.heading))}</span>` : "";
+        const lines = (item.lines || []).map(l => escapeHtml(cleanText(l))).join(" · ");
+        html += `<span class="ticker-segment">${tag}${lines}</span>`;
+        if (i < ticker.length - 1) html += `<span class="ticker-sep">◆</span>`;
       });
 
-      const groupsHtml = [...grouped.entries()].map(([cls, rows]) => {
-        rows.sort((a, b) => (parseInt(a.period, 10) || 0) - (parseInt(b.period, 10) || 0));
-        const rowsHtml = rows.map(e => {
-          const info = describeEntry(e);
-          const time = bellTime(e.period, bells);
-          return `
-            <div class="row ${escapeHtml(e.kind || "")}">
-              <div class="period">
-                ${escapeHtml(e.period)}. Std
-                ${time ? `<small>ab ${escapeHtml(time)}</small>` : ""}
-              </div>
-              <div class="details">
-                <strong>${info.title}</strong>
-                ${info.sub ? `<span>${info.sub}</span>` : ""}
-              </div>
-              ${e.room ? `<div class="room-tag">Raum ${escapeHtml(e.room)}</div>` : ""}
-            </div>
-          `;
-        }).join("");
+      track.innerHTML = `<span class="ticker-unit">${html}</span><span class="ticker-sep" style="padding:0 40px">◆</span><span class="ticker-unit">${html}</span><span class="ticker-sep" style="padding:0 40px">◆</span>`;
 
-        return `
-          <div class="class-group">
-            <div class="class-title">Klasse ${escapeHtml(cls)}</div>
-            ${rowsHtml}
-          </div>
-        `;
-      }).join("");
+      requestAnimationFrame(() => {
+        const unitWidth = track.scrollWidth / 2;
+        const duration = Math.max(unitWidth / 80, 10);
+        track.style.animationDuration = duration + "s";
+      });
+    }
 
-      const absentHtml = absent.length ? `
-        <div class="absent-box">
-          <span>Abwesend:</span>
-          ${absent.map(a => `<span class="absent-pill"><strong>${escapeHtml(a.class)}</strong> (${escapeHtml(a.periods)})</span>`).join("")}
-        </div>
-      ` : "";
+    /* ══════ Group entries by class ══════ */
+    function buildClassMap(plan) {
+      const map = new Map();
+      if (!plan || !plan.entries) return map;
 
-      root.innerHTML = `
-        <div class="day-head">
-          <h2>${escapeHtml(plan.title || fallbackLabel)}</h2>
-          <span class="badge">${escapeHtml(fallbackLabel)}</span>
-          ${plan.created ? `<span class="day-meta">Stand: ${escapeHtml(plan.created)}</span>` : ""}
-        </div>
-        <div class="summary">
-          <span>${entries.length} Einträge${filter ? ` für ${escapeHtml(filter)}` : ""}</span>
-          <span>${cancels} Entfälle</span>
-          <span>${changes} Änderungen</span>
-        </div>
-        ${absentHtml}
-        <div class="entries">
-          ${groupsHtml || `<div class="empty">Keine Änderungen${filter ? ` für Klasse ${escapeHtml(filter)}` : ""}.</div>`}
-        </div>
+      for (const e of plan.entries) {
+        const k = norm(e.class);
+        if (!map.has(k)) map.set(k, { display: cleanText(e.class), entries: [], kinds: new Set() });
+        const rec = map.get(k);
+        rec.entries.push(e);
+        rec.kinds.add(e.kind || "other");
+      }
+
+      for (const [, v] of map) {
+        v.entries.sort((a, b) => (parseInt(a.period, 10) || 0) - (parseInt(b.period, 10) || 0));
+      }
+      return map;
+    }
+
+    /* ══════ Sorted class list from layout ══════ */
+    function getAllClassesSorted(data, classMapToday, classMapTomorrow) {
+      const layout = data.config?.klassen_layout || {};
+      const ordered = [];
+      const seen = new Set();
+
+      const grades = Object.keys(layout).sort((a, b) => {
+        const na = parseInt(a, 10), nb = parseInt(b, 10);
+        if (!isNaN(na) && !isNaN(nb)) return na - nb;
+        return a.localeCompare(b, "de");
+      });
+      for (const grade of grades) {
+        const val = layout[grade];
+        let classNames = [];
+
+        if (Array.isArray(val)) {
+          classNames = val.map(c => cleanText(c));
+        } else if (typeof val === "string") {
+          if (val === "") {
+            classNames = [grade];
+          } else {
+            classNames = [...val].map(letter => grade + letter);
+          }
+        }
+
+        for (const c of classNames) {
+          const k = norm(c);
+          if (!seen.has(k)) {
+            ordered.push({ grade, key: k, display: c });
+            seen.add(k);
+          }
+        }
+      }
+
+      // Fallback: collect classes from actual entries not in layout
+      const allMaps = [classMapToday, classMapTomorrow];
+      const extra = [];
+      for (const cm of allMaps) {
+        for (const [key, info] of cm) {
+          if (!seen.has(key)) {
+            extra.push({ key, display: info.display });
+            seen.add(key);
+          }
+        }
+      }
+
+      extra.sort((a, b) => {
+        const na = parseInt(a.display, 10), nb = parseInt(b.display, 10);
+        if (!isNaN(na) && !isNaN(nb)) {
+          if (na !== nb) return na - nb;
+          return a.display.localeCompare(b.display, "de");
+        }
+        if (!isNaN(na)) return -1;
+        if (!isNaN(nb)) return 1;
+        return a.display.localeCompare(b.display, "de");
+      });
+
+      for (const e of extra) {
+        const m = e.display.match(/^(\d+)/);
+        const grade = m ? m[1] : e.display.replace(/[^A-Za-zÄÖÜäöü0-9]/g, "");
+        ordered.push({ grade, key: e.key, display: e.display });
+      }
+
+      return ordered;
+    }
+
+    function countDistinctPeriods(entries) {
+      const set = new Set();
+      for (const e of entries) set.add(parseInt(e.period, 10) || 0);
+      return set.size;
+    }
+
+    /* ══════ Build a class-row HTML ══════ */
+    function classRowHTML(cls, classMap, isActive, isMorgen) {
+      const info = classMap.get(cls.key);
+      const hasChanges = info && info.entries.length > 0;
+      if (!hasChanges) return "";
+
+      const rowCls = 'class-row' + (isActive ? ' active' : '') + (isMorgen ? ' morgen-row' : '');
+      const dataDay = isMorgen ? "tomorrow" : "today";
+      let html = `<div class="${rowCls}" data-class="${escapeHtml(cls.key)}" data-day="${dataDay}" id="${safeId(cls.key + (isMorgen ? '_m' : ''))}">`;
+      html += `<div class="active-indicator"></div>`;
+      html += `<div class="progress-bg" style="width:0%"></div>`;
+      html += `<span class="class-name">${escapeHtml(cls.display)}</span>`;
+      html += '<span class="class-badges">';
+      const kindCounts = {};
+      for (const e of info.entries) {
+        const k = e.kind || "other";
+        kindCounts[k] = (kindCounts[k] || 0) + 1;
+      }
+      for (const [kind, count] of Object.entries(kindCounts)) {
+        const ki = kindInfo(kind);
+        html += `<span class="class-badge ${ki.css}">${ki.icon}${count > 1 ? count : ''}</span>`;
+      }
+      html += '</span>';
+      html += `<span class="class-count">${info.entries.length}</span>`;
+      html += '</div>';
+      return html;
+    }
+
+    /* ══════ Render unified Sidebar (Heute + Morgen continuous) ══════ */
+    function renderSidebar(allClasses, classMapToday, classMapTomorrow, showTomorrow) {
+      const container = document.getElementById("sidebarScroll");
+      let html = "";
+
+      // Count entries (today: only future/current, not all-past classes)
+      let todayCount = 0, tomorrowCount = 0;
+      for (const [, v] of classMapToday) {
+        if (!allEntriesPast(v.entries, true)) todayCount += v.entries.length;
+      }
+      for (const [, v] of classMapTomorrow) tomorrowCount += v.entries.length;
+
+      // ── Heute section ──
+      html += `<div class="sidebar-day-label heute">📅 Heute <span class="count-pill">${todayCount} Einträge</span></div>`;
+
+      let heuteHasRows = false;
+      for (const cls of allClasses) {
+        const info = classMapToday.get(cls.key);
+        if (!info || info.entries.length === 0) continue;
+        if (allEntriesPast(info.entries, true)) continue;
+        const isActive = isCurrentRotationItem(cls.key, "today");
+        html += classRowHTML(cls, classMapToday, isActive, false);
+        heuteHasRows = true;
+      }
+      if (!heuteHasRows) {
+        html += `<div style="padding:8px 10px; font-size:0.72rem; color:var(--dim)">Keine Vertretungen 🎉</div>`;
+      }
+
+      // ── Morgen section ──
+      if (showTomorrow) {
+        html += `<div class="sidebar-day-label morgen-label">📅 Morgen <span class="count-pill">${tomorrowCount} Einträge</span></div>`;
+
+        let morgenHasRows = false;
+        for (const cls of allClasses) {
+          const info = classMapTomorrow.get(cls.key);
+          if (!info || info.entries.length === 0) continue;
+          const isActive = isCurrentRotationItem(cls.key, "tomorrow");
+          html += classRowHTML(cls, classMapTomorrow, isActive, true);
+          morgenHasRows = true;
+        }
+        if (!morgenHasRows) {
+          html += `<div style="padding:8px 10px; font-size:0.72rem; color:var(--dim)">Keine Vertretungen für morgen</div>`;
+        }
+      }
+
+      container.innerHTML = html;
+
+      // Click handlers
+      container.querySelectorAll(".class-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectClassManual(row.dataset.class, row.dataset.day);
+        });
+      });
+
+      // Build minimap
+      buildMinimap();
+      updateMinimapLens();
+
+      // Start ping-pong scroll
+      startPingPongScroll();
+    }
+
+    function isCurrentRotationItem(key, day) {
+      const r = day === "today" ? state.today : state.tomorrow;
+      if (r.queue.length === 0 || r.currentIdx < 0) return false;
+      const cur = r.queue[r.currentIdx];
+      return cur && cur === key;
+    }
+
+    /* ══════ Minimap ══════ */
+    function buildMinimap() {
+      const rail = document.getElementById("minimapRail");
+      rail.querySelectorAll(".minimap-dot").forEach(d => d.remove());
+
+      const container = document.getElementById("sidebarScroll");
+      const rows = container.querySelectorAll(".class-row");
+      if (rows.length === 0) return;
+
+      const containerHeight = container.scrollHeight;
+      const railHeight = rail.clientHeight;
+      if (railHeight <= 0 || containerHeight <= 0) return;
+
+      rows.forEach(row => {
+        const y = row.offsetTop + row.offsetHeight / 2;
+        const relY = (y / containerHeight) * railHeight;
+        const dot = document.createElement("div");
+        dot.className = "minimap-dot has-changes";
+        if (row.classList.contains("morgen-row")) dot.classList.add("morgen-dot");
+        if (row.classList.contains("active")) dot.classList.add("active");
+        dot.style.top = (relY - 2) + "px";
+        dot.dataset.rowId = row.id;
+        rail.appendChild(dot);
+      });
+    }
+
+    function updateMinimapLens() {
+      const container = document.getElementById("sidebarScroll");
+      const rail = document.getElementById("minimapRail");
+      const lens = document.getElementById("minimapLens");
+
+      const scrollH = container.scrollHeight;
+      const clientH = container.clientHeight;
+      const railH = rail.clientHeight;
+
+      if (scrollH <= clientH || railH <= 0) {
+        lens.style.display = "none";
+        return;
+      }
+
+      lens.style.display = "";
+      const viewportRatio = clientH / scrollH;
+      const scrollRatio = container.scrollTop / scrollH;
+      lens.style.height = Math.max(10, viewportRatio * railH) + "px";
+      lens.style.top = (scrollRatio * railH) + "px";
+    }
+
+    function updateMinimapActive() {
+      const rail = document.getElementById("minimapRail");
+      rail.querySelectorAll(".minimap-dot").forEach(d => d.classList.remove("active"));
+
+      // Mark active dots for both today and tomorrow
+      for (const day of ["today", "tomorrow"]) {
+        const r = day === "today" ? state.today : state.tomorrow;
+        if (r.queue.length === 0 || r.currentIdx < 0) continue;
+        const cur = r.queue[r.currentIdx];
+        const suffix = day === "tomorrow" ? "_m" : "";
+        const targetId = safeId(cur + suffix);
+        const dot = rail.querySelector(`.minimap-dot[data-row-id="${targetId}"]`);
+        if (dot) dot.classList.add("active");
+      }
+    }
+
+    // Track scroll for minimap lens
+    document.getElementById("sidebarScroll").addEventListener("scroll", updateMinimapLens, { passive: true });
+
+    /* ══════ Ping-Pong Sidebar Scroll ══════ */
+    function startPingPongScroll() {
+      const container = document.getElementById("sidebarScroll");
+      if (state.sidebar.scrollAnimId) cancelAnimationFrame(state.sidebar.scrollAnimId);
+
+      // Only animate if content overflows
+      if (container.scrollHeight <= container.clientHeight) {
+        state.sidebar.scrollAnimId = null;
+        return;
+      }
+
+      state.sidebar.scrollDir = 1;
+      let lastTime = 0;
+      const PAUSE_AT_ENDS = 2000; // ms pause at top and bottom
+      let pauseUntil = 0;
+
+      function step(ts) {
+        state.sidebar.scrollAnimId = requestAnimationFrame(step);
+
+        if (ts < pauseUntil) {
+          updateMinimapLens();
+          return;
+        }
+
+        if (!lastTime) { lastTime = ts; return; }
+        const dt = ts - lastTime;
+        lastTime = ts;
+
+        const maxScroll = container.scrollHeight - container.clientHeight;
+        if (maxScroll <= 0) return;
+
+        const px = SCROLL_SPEED * (dt / 16.67); // normalize to ~60fps
+        container.scrollTop += state.sidebar.scrollDir * px;
+
+        // Hit bottom
+        if (container.scrollTop >= maxScroll) {
+          container.scrollTop = maxScroll;
+          state.sidebar.scrollDir = -1;
+          pauseUntil = ts + PAUSE_AT_ENDS;
+        }
+        // Hit top
+        if (container.scrollTop <= 0) {
+          container.scrollTop = 0;
+          state.sidebar.scrollDir = 1;
+          pauseUntil = ts + PAUSE_AT_ENDS;
+        }
+
+        updateMinimapLens();
+      }
+
+      state.sidebar.scrollAnimId = requestAnimationFrame(step);
+    }
+
+    /* ══════ Render Focus Panel ══════ */
+    function renderFocusPanel(day, classKey) {
+      const r = day === "today" ? state.today : state.tomorrow;
+      const isToday = day === "today";
+      const suffix = isToday ? "Today" : "Tomorrow";
+
+      const classEl = document.getElementById("focusClass" + suffix);
+      const summaryEl = document.getElementById("focusSummary" + suffix);
+      const body = document.getElementById("focusBody" + suffix);
+
+      const info = r.classMap.get(classKey);
+
+      if (!info || info.entries.length === 0) {
+        classEl.textContent = classKey;
+        summaryEl.innerHTML = "";
+        body.innerHTML = `<div class="focus-empty">Keine Änderungen</div>`;
+        return;
+      }
+
+      classEl.textContent = info.display;
+
+      const cancels = info.entries.filter(e => e.kind === "cancel").length;
+      const changes = info.entries.length - cancels;
+
+      summaryEl.innerHTML = `
+        <span>${info.entries.length} Änderung${info.entries.length !== 1 ? 'en' : ''}</span>
+        ${cancels ? `<span class="fs-cancel">${cancels} Entfall${cancels !== 1 ? 'e' : ''}</span>` : ''}
+        ${changes ? `<span class="fs-change">${changes} sonstige</span>` : ''}
+      `;
+
+      const future = [], past = [];
+      for (const e of info.entries) {
+        if (isPast(e.period, isToday)) past.push(e);
+        else future.push(e);
+      }
+
+      const ordered = [...future, ...past];
+      let cardsHtml = '<div class="entry-cards fade-enter">';
+
+      for (const e of ordered) {
+        const ki = kindInfo(e.kind);
+        const pastClass = isPast(e.period, isToday) ? " past" : "";
+        const teacher = cleanText(e.teacher);
+        const substitute = cleanText(e.substitute);
+        const subject = cleanText(e.subject || "");
+        const room = cleanText(e.room);
+        const infoText = cleanText(e.info);
+        const time = bellTime(e.period);
+
+        cardsHtml += `<div class="entry-card kind-${ki.css}${pastClass}">`;
+        cardsHtml += `<div class="entry-period">${escapeHtml(cleanText(e.period))}.<span class="bell">${time ? escapeHtml(time) : ''}</span></div>`;
+        cardsHtml += `<div class="entry-top">`;
+        cardsHtml += `<span class="entry-kind-badge ${ki.css}">${ki.icon} ${ki.label}</span>`;
+        if (subject) cardsHtml += `<span class="entry-subject">${escapeHtml(subject)}</span>`;
+        cardsHtml += `</div>`;
+
+        cardsHtml += `<div class="entry-details">`;
+        if (teacher) {
+          if (e.kind === "cancel") {
+            cardsHtml += `<span><span class="ed-label">Lehrkraft</span> <span class="ed-val ed-strike">${escapeHtml(teacher)}</span></span>`;
+          } else if (substitute) {
+            cardsHtml += `<span><span class="ed-label">Lehrkraft</span> <span class="ed-val ed-strike">${escapeHtml(teacher)}</span> <span class="ed-arrow">→</span> <span class="ed-val">${escapeHtml(substitute)}</span></span>`;
+          } else {
+            cardsHtml += `<span><span class="ed-label">Lehrkraft</span> <span class="ed-val">${escapeHtml(teacher)}</span></span>`;
+          }
+        } else if (substitute) {
+          cardsHtml += `<span><span class="ed-label">Vertretung</span> <span class="ed-val">${escapeHtml(substitute)}</span></span>`;
+        }
+        if (room) {
+          cardsHtml += `<span><span class="ed-label">Raum</span> <span class="ed-val">${escapeHtml(room)}</span></span>`;
+        }
+        cardsHtml += `</div>`;
+
+        if (infoText) {
+          cardsHtml += `<div class="entry-info">ℹ ${escapeHtml(infoText)}</div>`;
+        }
+        cardsHtml += `</div>`;
+      }
+
+      cardsHtml += '</div>';
+
+      // Absent info
+      const absent = (r.plan?.absent || []).filter(a => norm(a.class) === classKey);
+      let absentHtml = "";
+      if (absent.length) {
+        absentHtml = `<div class="absent-box"><strong>Abwesend:</strong> ${absent.map(a => escapeHtml(cleanText(a.periods))).join(", ")}</div>`;
+      }
+
+      body.innerHTML = cardsHtml + absentHtml;
+    }
+
+    /* ══════ Rotation Logic (per day) ══════ */
+    function buildDayQueue(allClasses, classMap, isToday) {
+      const queue = [];
+      for (const cls of allClasses) {
+        const info = classMap.get(cls.key);
+        if (!info || info.entries.length === 0) continue;
+        if (isToday && allEntriesPast(info.entries, true)) continue;
+        queue.push(cls.key);
+      }
+      return queue;
+    }
+
+    function getRotationDuration(classKey, classMap) {
+      const info = classMap.get(classKey);
+      if (!info) return BASE_TIME_MS;
+      const distinctPeriods = countDistinctPeriods(info.entries);
+      return BASE_TIME_MS + (distinctPeriods - 1) * PER_ENTRY_MS;
+    }
+
+    function startDayRotation(day) {
+      const r = day === "today" ? state.today : state.tomorrow;
+      if (r.queue.length === 0) return;
+      if (r.intervalId) clearInterval(r.intervalId);
+      r.currentIdx = 0;
+      r.paused = false;
+      showDayClass(day);
+      r.intervalId = setInterval(() => rotationTickDay(day), 100);
+    }
+
+    function rotationTickDay(day) {
+      const r = day === "today" ? state.today : state.tomorrow;
+      if (r.paused || r.queue.length === 0) return;
+      r.elapsed += 100;
+      updateDayProgress(day);
+      if (r.elapsed >= r.duration) advanceDayRotation(day);
+    }
+
+    function advanceDayRotation(day) {
+      const r = day === "today" ? state.today : state.tomorrow;
+      if (r.queue.length === 0) return;
+      r.currentIdx = (r.currentIdx + 1) % r.queue.length;
+      showDayClass(day);
+    }
+
+    function showDayClass(day) {
+      const r = day === "today" ? state.today : state.tomorrow;
+      const classKey = r.queue[r.currentIdx];
+      if (!classKey) return;
+
+      r.duration = getRotationDuration(classKey, r.classMap);
+      r.elapsed = 0;
+
+      renderFocusPanel(day, classKey);
+      updateSidebarActiveDay(day);
+      updateDayProgress(day);
+      updateMinimapActive();
+    }
+
+    function updateSidebarActiveDay(day) {
+      const r = day === "today" ? state.today : state.tomorrow;
+      const activeKey = r.queue.length > 0 && r.currentIdx >= 0 ? r.queue[r.currentIdx] : null;
+
+      document.querySelectorAll(`#sidebarScroll .class-row[data-day="${day}"]`).forEach(row => {
+        const isActive = activeKey && row.dataset.class === activeKey;
+        row.classList.toggle("active", isActive);
+        const pgBg = row.querySelector(".progress-bg");
+        if (pgBg && !isActive) pgBg.style.width = "0%";
+      });
+    }
+
+    function updateDayProgress(day) {
+      const r = day === "today" ? state.today : state.tomorrow;
+      const pct = r.duration > 0 ? Math.min(100, (r.elapsed / r.duration) * 100) : 0;
+      const suffix = day === "today" ? "Today" : "Tomorrow";
+
+      // Header timer bar
+      const fill = document.getElementById("timerFill" + suffix);
+      if (fill) fill.style.width = pct + "%";
+
+      // Sidebar progress bar
+      if (r.queue.length > 0 && r.currentIdx >= 0) {
+        const classKey = r.queue[r.currentIdx];
+        const idSuffix = day === "tomorrow" ? "_m" : "";
+        const row = document.getElementById(safeId(classKey + idSuffix));
+        if (row) {
+          const pgBg = row.querySelector(".progress-bg");
+          if (pgBg) pgBg.style.width = pct + "%";
+        }
+      }
+    }
+
+    /* ══════ Manual class selection ══════ */
+    function selectClassManual(key, day) {
+      const r = day === "today" ? state.today : state.tomorrow;
+      if (!r.plan) return;
+
+      if (r.pauseTimeout) clearTimeout(r.pauseTimeout);
+
+      const qIdx = r.queue.indexOf(key);
+      if (qIdx >= 0) {
+        r.currentIdx = qIdx;
+        r.elapsed = 0;
+        r.duration = getRotationDuration(key, r.classMap);
+        r.paused = true;
+
+        renderFocusPanel(day, key);
+        updateSidebarActiveDay(day);
+        updateDayProgress(day);
+        updateMinimapActive();
+
+        r.pauseTimeout = setTimeout(() => {
+          r.paused = false;
+          advanceDayRotation(day);
+        }, r.duration + 3000);
+      } else {
+        r.paused = true;
+        renderFocusPanel(day, key);
+        updateSidebarActiveDay(day);
+        updateMinimapActive();
+
+        r.pauseTimeout = setTimeout(() => {
+          r.paused = false;
+          if (r.queue.length > 0) showDayClass(day);
+        }, 2500);
+      }
+    }
+
+    /* ══════ Header Stats ══════ */
+    function renderHeaderStats(data) {
+      const stats = document.getElementById("headerStats");
+      const dayLabelEl = document.getElementById("dayLabel");
+      let totalEntries = 0, totalCancels = 0;
+
+      const plan = data.plans?.today;
+      const entries = plan?.entries || [];
+      totalEntries = entries.length;
+      entries.forEach(e => { if (e.kind === "cancel") totalCancels++; });
+
+      const dayLabel = plan ? (detectDayLabel(cleanText(plan.title)) || "Heute") : "Heute";
+      dayLabelEl.textContent = dayLabel;
+      dayLabelEl.className = "day-label" + (dayLabel === "Morgen" ? " morgen" : "");
+
+      const created = plan?.created ? cleanText(plan.created) : null;
+      stats.innerHTML = `
+        <span><span class="sv">${totalEntries}</span> Einträge</span>
+        <span style="color:var(--cancel)"><span class="sv">${totalCancels}</span> Entfälle</span>
+        <span style="color:var(--room)"><span class="sv">${totalEntries - totalCancels}</span> Änderungen</span>
+        ${created ? `<span>Stand: ${escapeHtml(created)}</span>` : ''}
       `;
     }
 
-    function applyView() {
-      const grid = document.getElementById("grid");
-      const cToday = document.getElementById("card-today");
-      const cTomorrow = document.getElementById("card-tomorrow");
-
-      document.querySelectorAll("button[data-view]").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.view === state.view);
-      });
-
-      if (state.view === "today") {
-        grid.classList.add("single");
-        cToday.hidden = false;
-        cTomorrow.hidden = true;
-      } else if (state.view === "tomorrow") {
-        grid.classList.add("single");
-        cToday.hidden = true;
-        cTomorrow.hidden = false;
-      } else {
-        grid.classList.remove("single");
-        cToday.hidden = false;
-        cTomorrow.hidden = false;
-      }
-    }
-
+    /* ══════ Render All ══════ */
     function renderAll() {
       if (!state.data) return;
-      const bells = state.data.config?.bells || [];
+
       renderTicker(state.data.ticker);
-      renderPlan("card-today", state.data.plans?.today, "Heute", bells);
-      renderPlan("card-tomorrow", state.data.plans?.tomorrow, "Morgen", bells);
-      applyView();
+      renderHeaderStats(state.data);
+
+      const planToday = state.data.plans?.today;
+      const planTomorrow = state.data.plans?.tomorrow;
+
+      const labelA = planToday ? detectDayLabel(cleanText(planToday.title)) : null;
+      const labelB = planTomorrow ? detectDayLabel(cleanText(planTomorrow.title)) : null;
+      const showTomorrow = !!planTomorrow && (planTomorrow.entries?.length > 0 || labelA !== labelB);
+
+      const classMapToday = buildClassMap(planToday);
+      const classMapTomorrow = showTomorrow ? buildClassMap(planTomorrow) : new Map();
+
+      // Store in state for rotation
+      state.today.classMap = classMapToday;
+      state.today.plan = planToday;
+      state.today.dayLabel = labelA || "Heute";
+      state.tomorrow.classMap = classMapTomorrow;
+      state.tomorrow.plan = planTomorrow;
+      state.tomorrow.dayLabel = "Morgen";
+
+      const allClasses = getAllClassesSorted(state.data, classMapToday, classMapTomorrow);
+
+      renderSidebar(allClasses, classMapToday, classMapTomorrow, showTomorrow);
+
+      // Show/hide tomorrow panel
+      const tomorrowPanel = document.getElementById("panelTomorrow");
+      tomorrowPanel.style.display = showTomorrow ? "" : "none";
+
+      // ── Today rotation ──
+      const oldToday = state.today.queue.length > 0 && state.today.currentIdx >= 0 ? state.today.queue[state.today.currentIdx] : null;
+      state.today.queue = buildDayQueue(allClasses, classMapToday, true);
+
+      if (state.today.queue.length === 0) {
+        document.getElementById("focusBodyToday").innerHTML = `<div class="focus-empty">Keine Vertretungen 🎉</div>`;
+        document.getElementById("focusClassToday").textContent = "—";
+        document.getElementById("focusSummaryToday").innerHTML = "";
+      } else {
+        // Try to stay on current
+        let resumed = false;
+        if (oldToday) {
+          const matchIdx = state.today.queue.indexOf(oldToday);
+          if (matchIdx >= 0) {
+            state.today.currentIdx = matchIdx;
+            renderFocusPanel("today", oldToday);
+            updateSidebarActiveDay("today");
+            if (!state.today.intervalId) startDayRotation("today");
+            resumed = true;
+          }
+        }
+        if (!resumed) startDayRotation("today");
+      }
+
+      // ── Tomorrow rotation ──
+      if (showTomorrow) {
+        const oldTomorrow = state.tomorrow.queue.length > 0 && state.tomorrow.currentIdx >= 0 ? state.tomorrow.queue[state.tomorrow.currentIdx] : null;
+        state.tomorrow.queue = buildDayQueue(allClasses, classMapTomorrow, false);
+
+        if (state.tomorrow.queue.length === 0) {
+          document.getElementById("focusBodyTomorrow").innerHTML = `<div class="focus-empty">Keine Vertretungen 🎉</div>`;
+          document.getElementById("focusClassTomorrow").textContent = "—";
+          document.getElementById("focusSummaryTomorrow").innerHTML = "";
+        } else {
+          let resumed = false;
+          if (oldTomorrow) {
+            const matchIdx = state.tomorrow.queue.indexOf(oldTomorrow);
+            if (matchIdx >= 0) {
+              state.tomorrow.currentIdx = matchIdx;
+              renderFocusPanel("tomorrow", oldTomorrow);
+              updateSidebarActiveDay("tomorrow");
+              if (!state.tomorrow.intervalId) startDayRotation("tomorrow");
+              resumed = true;
+            }
+          }
+          if (!resumed) startDayRotation("tomorrow");
+        }
+      } else {
+        // No tomorrow data — stop tomorrow rotation
+        if (state.tomorrow.intervalId) clearInterval(state.tomorrow.intervalId);
+        state.tomorrow.intervalId = null;
+        state.tomorrow.queue = [];
+      }
+
+      updateMinimapActive();
     }
 
+    /* ══════ Data Loading ══════ */
     async function loadState() {
-      const statusEl = document.getElementById("statusText");
-      const errorEl = document.getElementById("errorText");
       try {
         const res = await fetch("/api/state?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         state.data = await res.json();
-
-        const fetched = state.data.meta?.fetched_at
-          ? new Date(state.data.meta.fetched_at).toLocaleString("de-DE")
-          : "unbekannt";
-        statusEl.textContent = `Letzter Abruf: ${fetched}`;
-
-        const errs = state.data.meta?.errors || [];
-        errorEl.textContent = errs.length ? `Hinweis: ${errs.join(" | ")}` : "";
-
-        updateClassOptions(state.data);
         renderAll();
       } catch (err) {
-        statusEl.textContent = "Verbindung zum Server fehlgeschlagen";
-        errorEl.textContent = err.message;
+        console.error("Daten konnten nicht geladen werden:", err.message);
+        if (!state.data) loadDemoData();
       }
     }
 
-    document.getElementById("classFilter").addEventListener("change", e => {
-      state.selectedClass = e.target.value;
-      localStorage.setItem("dectio_class", state.selectedClass);
+    /* ══════ Demo Data ══════ */
+    function loadDemoData() {
+      state.data = {
+        config: {
+          klassen_layout: {
+            "5":  "ABCD",
+            "6":  "ABCD",
+            "7":  "ABCD",
+            "8":  "ABCD",
+            "9":  "ABCD",
+            "10": "ABCD",
+            "11": "",
+            "12": "",
+            "13": ""
+          }
+        },
+        plans: {
+          today: {
+            title: "Dienstag, 22.12.2026",
+            created: "22.12.2026 06:42",
+            entries: [
+              { period: "1", class: "10A", kind: "cancel", subject: "Mathematik", teacher: "Fischer, B.", substitute: "", room: "", info: "entfällt" },
+              { period: "1", class: "5C",  kind: "cancel", subject: "Deutsch",    teacher: "Weber, M.",   substitute: "", room: "", info: "" },
+              { period: "2", class: "7B",  kind: "room",   subject: "Englisch",   teacher: "Fischer, B.", substitute: "", room: "204", info: "" },
+              { period: "2", class: "9A",  kind: "cancel", subject: "Erdkunde",   teacher: "Braun, H.",   substitute: "", room: "", info: "" },
+              { period: "2", class: "10B", kind: "ok",     subject: "Kunst",      teacher: "Lang, P.",    substitute: "Schmidt, R.", room: "", info: "" },
+              { period: "3", class: "8C",  kind: "ok",     subject: "Physik",     teacher: "Klein, A.",   substitute: "Müller, K.",  room: "103", info: "" },
+              { period: "3", class: "11",  kind: "cancel", subject: "Biologie",   teacher: "Neumann, S.", substitute: "", room: "", info: "Klausurphase" },
+              { period: "3", class: "11",  kind: "room",   subject: "Geschichte", teacher: "Richter, T.", substitute: "", room: "301", info: "Raumwechsel" },
+              { period: "4", class: "10A", kind: "room",   subject: "Physik",     teacher: "Bauer, D.",   substitute: "", room: "107", info: "" },
+              { period: "4", class: "6A",  kind: "ok",     subject: "Deutsch",    teacher: "Wolf, C.",    substitute: "Meyer, L.",   room: "", info: "" },
+              { period: "5", class: "5A",  kind: "cancel", subject: "Sport",      teacher: "Krüger, E.",  substitute: "", room: "", info: "Halle gesperrt" },
+              { period: "5", class: "8A",  kind: "move",   subject: "Musik",      teacher: "Schwarz, G.", substitute: "", room: "", info: "verlegt auf Fr 3. Stunde" },
+              { period: "6", class: "9B",  kind: "ok",     subject: "Chemie",     teacher: "Scholz, J.",  substitute: "Winter, F.",  room: "NW2", info: "" },
+              { period: "6", class: "7A",  kind: "cancel", subject: "Französisch",teacher: "Lorenz, M.",  substitute: "", room: "", info: "" },
+              { period: "3", class: "5B",  kind: "exam",   subject: "Mathe",      teacher: "Vogel, U.",   substitute: "", room: "Aula", info: "Nachschreibtermin" },
+            ],
+            absent: [
+              { class: "10A", periods: "1-6" },
+            ]
+          },
+          tomorrow: {
+            title: "Mittwoch, 23.12.2026",
+            created: "22.12.2026 06:42",
+            entries: [
+              { period: "1", class: "10A", kind: "ok",     subject: "Englisch",   teacher: "Meier, H.",   substitute: "Schulz, A.",  room: "", info: "" },
+              { period: "2", class: "6B",  kind: "cancel", subject: "Sport",      teacher: "Krüger, E.",  substitute: "", room: "", info: "" },
+              { period: "3", class: "8B",  kind: "room",   subject: "Informatik", teacher: "Hartmann, L.",substitute: "", room: "PC3", info: "" },
+              { period: "4", class: "12",  kind: "cancel", subject: "Deutsch LK", teacher: "Böhm, S.",    substitute: "", room: "", info: "Studientag" },
+            ],
+            absent: []
+          }
+        },
+        ticker: [
+          { heading: "Weihnachtsferien", lines: ["Letzter Schultag: 20.12.2026 · Wiederbeginn: 07.01.2027"] },
+          { heading: "Mensa", lines: ["Heute: Kartoffelsuppe oder Schnitzel mit Pommes"] },
+        ]
+      };
       renderAll();
+    }
+
+    /* ══════ Debug: Random Data Generator ══════ */
+    function generateDebugData() {
+      const layout = state.data?.config?.klassen_layout || {
+        "5": "ABCD", "6": "ABCD", "7": "ABCD", "8": "ABCD",
+        "9": "ABCD", "10": "ABCD", "11": "", "12": "", "13": ""
+      };
+
+      const allClasses = [];
+      for (const grade of Object.keys(layout)) {
+        const val = layout[grade];
+        if (Array.isArray(val)) {
+          for (const c of val) allClasses.push(c);
+        } else if (typeof val === "string") {
+          if (val === "") {
+            allClasses.push(grade);
+          } else {
+            for (const letter of val) allClasses.push(grade + letter);
+          }
+        }
+      }
+
+      const kinds = ["cancel", "ok", "room", "move", "exam"];
+      const subjects = ["Mathematik", "Deutsch", "Englisch", "Physik", "Chemie", "Biologie",
+                         "Geschichte", "Erdkunde", "Sport", "Musik", "Kunst", "Informatik",
+                         "Französisch", "Latein", "Religion", "Politik"];
+      const teachers = ["Fischer, B.", "Weber, M.", "Braun, H.", "Klein, A.", "Neumann, S.",
+                         "Richter, T.", "Bauer, D.", "Wolf, C.", "Krüger, E.", "Schwarz, G.",
+                         "Scholz, J.", "Lorenz, M.", "Vogel, U.", "Lang, P.", "Müller, K.",
+                         "Schmidt, R.", "Meyer, L.", "Winter, F.", "Schulz, A.", "Hartmann, L."];
+      const rooms = ["101", "102", "103", "204", "205", "301", "NW1", "NW2", "PC3", "Aula", "Sporthalle", "107", "208"];
+      const infos = ["", "", "", "", "entfällt", "Klausurphase", "Raum geändert", "verlegt auf Montag", "Nachschreibtermin", "Studientag"];
+
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+      const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+      const numTodayClasses = parseInt(document.getElementById("dbgClassSlider").value) || 8;
+      const maxEntriesPerClass = parseInt(document.getElementById("dbgEntrySlider").value) || 4;
+      const numTomorrowEntries = parseInt(document.getElementById("dbgTomorrowSlider").value) || 4;
+
+      const shuffled = [...allClasses].sort(() => Math.random() - 0.5);
+      const todayClasses = shuffled.slice(0, Math.min(numTodayClasses, allClasses.length));
+
+      const todayEntries = [];
+      for (const cls of todayClasses) {
+        const numEntries = randInt(1, maxEntriesPerClass);
+        const usedPeriods = new Set();
+        for (let i = 0; i < numEntries; i++) {
+          let period;
+          do { period = randInt(1, 10); } while (usedPeriods.has(period) && usedPeriods.size < 10);
+          usedPeriods.add(period);
+
+          const kind = pick(kinds);
+          todayEntries.push({
+            period: String(period),
+            class: cls,
+            kind,
+            subject: pick(subjects),
+            teacher: pick(teachers),
+            substitute: (kind === "ok" || kind === "room") ? pick(teachers) : "",
+            room: (kind === "room" || Math.random() > 0.5) ? pick(rooms) : "",
+            info: pick(infos),
+          });
+        }
+      }
+
+      const tomorrowEntries = [];
+      const tomorrowClasses = [...allClasses].sort(() => Math.random() - 0.5);
+      for (let i = 0; i < numTomorrowEntries && i < tomorrowClasses.length; i++) {
+        const cls = tomorrowClasses[i];
+        const kind = pick(kinds);
+        tomorrowEntries.push({
+          period: String(randInt(1, 8)),
+          class: cls,
+          kind,
+          subject: pick(subjects),
+          teacher: pick(teachers),
+          substitute: (kind === "ok") ? pick(teachers) : "",
+          room: (kind === "room") ? pick(rooms) : "",
+          info: Math.random() > 0.7 ? pick(infos) : "",
+        });
+      }
+
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const fmt = d => `${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`;
+      const dayNames = ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+
+      state.data = {
+        config: { klassen_layout: layout },
+        plans: {
+          today: {
+            title: `${dayNames[today.getDay()]}, ${fmt(today)}`,
+            created: `${fmt(today)} 06:42`,
+            entries: todayEntries,
+            absent: todayClasses.length > 0 ? [{ class: todayClasses[0], periods: `${randInt(1,3)}-${randInt(4,8)}` }] : []
+          },
+          tomorrow: {
+            title: `${dayNames[tomorrow.getDay()]}, ${fmt(tomorrow)}`,
+            created: `${fmt(today)} 06:42`,
+            entries: tomorrowEntries,
+            absent: []
+          }
+        },
+        ticker: [
+          { heading: "Debug-Modus", lines: [`${todayEntries.length} Einträge heute · ${tomorrowEntries.length} Einträge morgen · Zufällig generiert`] },
+        ]
+      };
+
+      // Reset both rotations
+      for (const r of [state.today, state.tomorrow]) {
+        r.currentIdx = -1;
+        if (r.intervalId) clearInterval(r.intervalId);
+        r.intervalId = null;
+      }
+
+      renderAll();
+    }
+
+    /* ══════ Resize ══════ */
+    window.addEventListener("resize", () => {
+      if (state.data) {
+        renderAll();
+        setTimeout(updateMinimapLens, 100);
+      }
     });
 
-    document.querySelectorAll("button[data-view]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.view = btn.dataset.view;
-        localStorage.setItem("dectio_view", state.view);
-        applyView();
-      });
-    });
+    setInterval(() => {
+      if (state.data) renderAll();
+    }, 60_000);
 
-    document.getElementById("refreshBtn").addEventListener("click", loadState);
-
+    /* ══════ Init ══════ */
     loadState();
     setInterval(loadState, 60_000);
   </script>
